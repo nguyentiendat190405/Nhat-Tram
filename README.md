@@ -1,5 +1,17 @@
 # Nhất Trảm V39
 
+## TVC giới thiệu game
+
+**Nhất Trảm V39 · 2:02**
+
+[Chơi thử trên trình duyệt](https://nhat-tram.kh-ng-gian-l-5430.chatgpt.site/) · [Tải video 2K/30 FPS](https://github.com/nguyentiendat190405/Nhat-Tram/releases/download/v39-tvc/Nhat-Tram-V39-TVC-2K-30fps.mp4)
+
+
+
+https://github.com/user-attachments/assets/632933b9-b0f5-4214-a90c-1db8f4427fec
+
+
+
 Game đối kháng katana với tám thanh kiếm và năm đấu trường. Chọn **Thử kiếm** để luyện chiêu, **Đấu máy** để đấu với đối thủ máy, **Vượt ải** để đi qua năm trận hoặc chơi hai người trên cùng thiết bị.
 
 ## Chạy game
