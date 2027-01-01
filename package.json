@@ -1,0 +1,1 @@
+{"name":"nhat-tram-long-ngam","version":"0.3.0","private":true,"dependencies":{"three":"0.188.0"},"devDependencies":{"esbuild":"0.28.2"},"scripts":{"test":"node verify.mjs","build":"python build.py"}}

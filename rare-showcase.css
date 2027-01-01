@@ -1,0 +1,58 @@
+/* Rank presentation only. Existing navigation, sword ownership and hit rules are unchanged. */
+#stage { --rare-4:url(rare-banner-4.webp); --rare-5:url(rare-banner-5.webp); --rare-6:url(rare-banner-6.webp); --rare-7:url(rare-banner-7.webp); }
+#stage :is(.t4,.rare-4){--rare-art:var(--rare-4);--rim:#efaa62;--aura:#ef7c33;--tierlight:#fff0b9;}
+#stage :is(.t5,.rare-5){--rare-art:var(--rare-5);--rim:#b8a0e9;--aura:#9473eb;--tierlight:#f1d8ff;}
+#stage :is(.t6,.rare-6){--rare-art:var(--rare-6);--rim:#fbac62;--aura:#fc5530;--tierlight:#fff1b0;}
+#stage :is(.t7,.rare-7){--rare-art:var(--rare-7);--rim:#f1cf83;--aura:#97ffe9;--tierlight:#faffed;}
+/* Preserve original theatrical stage for D→S. Feature art fills the same background slot. */
+#stage.banner[data-grade="4"] #scenery{background-image:var(--rare-4)}
+#stage.banner[data-grade="5"] #scenery{background-image:var(--rare-5)}
+#stage.banner[data-grade="6"] #scenery{background-image:var(--rare-6)}
+#stage.banner[data-grade="7"] #scenery{background-image:var(--rare-7)}
+#stage.banner:is([data-grade="4"],[data-grade="5"],[data-grade="6"],[data-grade="7"]) #scenery{background-position:center center;background-size:cover;transform:none;filter:none;}
+#stage.banner:is([data-grade="4"],[data-grade="5"],[data-grade="6"],[data-grade="7"]) #shade{background:linear-gradient(90deg,transparent 12%,transparent 37%,#060a143b 61%,#0507116e 100%),linear-gradient(0deg,#06070ce6 2%,#05070d55 23%,transparent 43%,transparent 86%,#06081180);}
+#stage.banner .rare-4 .metalmark,#stage.banner .rare-5 .metalmark,#stage.banner .rare-6 .metalmark,#stage.banner .rare-7 .metalmark{color:var(--tierlight);text-shadow:0 2px 6px #000,0 0 18px var(--aura);letter-spacing:.10em;}
+#stage .wish[class*="rare-"] .kname h1{color:#fff5e0;text-shadow:0 2px 2px #130c17,0 4px 14px #030609,0 0 25px color-mix(in srgb,var(--aura) 44%,transparent)}
+#stage .wish[class*="rare-"] .kcall{color:var(--tierlight);text-shadow:0 1px 4px #030406}
+#stage :is(.wish,.forge)[class*="rare-"] .inspectBig{isolation:isolate;overflow:visible;}
+#stage :is(.wish,.forge)[class*="rare-"] .inspectBig .paired{z-index:1;filter:drop-shadow(0 6px 6px #020109e0) drop-shadow(0 0 9px color-mix(in srgb,var(--aura) 75%,transparent));}
+#stage :is(.wish,.forge)[class*="rare-"] .inspectBig>svg:not(.rare-sigil){z-index:2}
+#stage .rare-sigil{position:absolute;pointer-events:none;z-index:-1;inset:auto;width:min(95%,72vh);height:auto;max-height:160%;aspect-ratio:2/1;opacity:.78;overflow:visible;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--aura) 55%,transparent));}
+#stage .rare-sigil .inner{transform-box:fill-box;transform-origin:center;animation:rare-breath 5.6s ease-in-out infinite;}
+#stage .rare-sigil .orbit{transform-box:fill-box;transform-origin:center;animation:rare-orbit 26s linear infinite}
+#stage .rare-4 .rare-sigil{width:min(88%,62vh);opacity:.54;}
+#stage .rare-5 .rare-sigil{opacity:.68;}
+#stage .rare-6 .rare-sigil{width:min(100%,80vh);opacity:.83;}
+#stage .rare-7 .rare-sigil{width:min(104%,84vh);opacity:.93;}
+@keyframes rare-breath{0%,100%{opacity:.62;transform:scale(.975)}50%{opacity:1;transform:scale(1.035)}}
+@keyframes rare-orbit{to{transform:rotate(360deg)}}
+#stage :is(.tray,.item):is(.t4,.t5,.t6,.t7,.rare-4,.rare-5,.rare-6,.rare-7){background:linear-gradient(0deg,#08060ce8 4%,transparent 38%,#0b071455 80%),var(--rare-art) 26% center/cover!important;border:1px solid var(--rim);box-shadow:inset 0 0 0 1px #1a1013,inset 0 0 14px color-mix(in srgb,var(--aura) 37%,transparent);}
+#stage .tray:is(.t4,.t5,.t6,.t7):before{content:"";background:none;opacity:.74;inset:4px;border:1px solid var(--rim);clip-path:polygon(0 0,26% 0,26% 5%,6% 5%,6% 26%,0 26%,0 0,100% 0,100% 26%,94% 26%,94% 5%,74% 5%,74% 0,100% 0,100% 100%,74% 100%,74% 95%,94% 95%,94% 74%,100% 74%,100% 100%,0 100%,0 74%,6% 74%,6% 95%,26% 95%,26% 100%,0 100%);}
+#stage .tray:is(.t4,.t5,.t6,.t7) .mini{filter:drop-shadow(0 3px 4px #000) drop-shadow(0 0 5px var(--aura));}
+#stage .tray:is(.t4,.t5,.t6,.t7) b,#stage .item[class*="rare-"] .grade{color:var(--tierlight);text-shadow:0 1px 3px #000,0 0 8px var(--aura);}
+#stage .tray.t6{box-shadow:inset 0 0 0 2px #3e110b,inset 0 0 0 3px #ef8b4d91,inset 0 0 25px #ef513c55;}
+#stage .tray.t7{box-shadow:inset 0 0 0 2px #162d29,inset 0 0 0 3px #ffe1a399,inset 0 0 28px #89ffe66b;}
+#stage .tray:is(.t4,.t5,.t6,.t7).chosen{outline:2px solid var(--tierlight);outline-offset:2px;box-shadow:inset 0 0 12px var(--aura),0 0 9px color-mix(in srgb,var(--aura) 55%,transparent);}
+#stage .forge[class*="rare-"] .exhibit:before{background:radial-gradient(ellipse at center,#08091005 0%,#09091066 66%,#0c0909d6),var(--rare-art) 32% center/cover;inset:18% 0 24%;opacity:.95;border:1px solid var(--rim);border-radius:2px;}
+#stage .forge[class*="rare-"] .exhibit .metalmark{color:var(--rim);text-shadow:0 1px 1px #160f10,0 0 7px color-mix(in srgb,var(--aura) 42%,transparent);}
+#stage .gallery6 .turnBack{background-image:linear-gradient(90deg,#0c050866,#10070455),var(--rare-6);}
+#stage .gallery7 .turnBack{background-image:linear-gradient(90deg,#020e1766,#050f1a55),var(--rare-7);}
+#stage .zoomroom[class*="rare-"]{background:linear-gradient(90deg,#070a10a8,#060b16b8),var(--rare-art) center/cover}
+#stage .zoomroom[class*="rare-"] .paired{filter:drop-shadow(0 5px 7px #010209) drop-shadow(0 0 13px color-mix(in srgb,var(--aura) 67%,transparent))}
+#stage .unseal[class*="rare-"]{background:linear-gradient(90deg,#05071147,#080b14c9 55%,#06091280),var(--rare-art) center/cover}
+#stage .unseal[class*="rare-"] .paired{filter:drop-shadow(0 6px 8px #040407) drop-shadow(0 0 14px var(--aura));}
+#stage .unseal[class*="rare-"] .solo{color:#fef5df;text-shadow:0 2px 8px #060308}
+#stage .unseal[class*="rare-"] .metalmark{color:var(--tierlight);}
+@media(max-aspect-ratio:4/5){
+ #stage.banner:is([data-grade="4"],[data-grade="5"],[data-grade="6"],[data-grade="7"]) #scenery{background-position:26% 35%}
+ #stage.banner:is([data-grade="4"],[data-grade="5"],[data-grade="6"],[data-grade="7"]) #shade{background:linear-gradient(0deg,#07080ff2 0%,#07080f90 38%,transparent 70%,#08071042)}
+ #stage .wish[class*="rare-"] .kname{background:linear-gradient(90deg,transparent,#070b15a0 23%,#070b15c8);}
+ #stage .rare-sigil{max-height:145%;width:86vw;}
+}
+@media(prefers-reduced-motion:reduce){#stage .rare-sigil *{animation:none!important}}
+/* Keep the crest subordinate to the illustrated banner and clear of the title/buttons. */
+#stage .wish .rare-sigil{max-height:126%;opacity:.60}
+#stage .wish.rare-4 .rare-sigil{opacity:.38}
+#stage .wish.rare-5 .rare-sigil{opacity:.49}
+#stage .wish.rare-6 .rare-sigil{opacity:.58}
+#stage .wish.rare-7 .rare-sigil{opacity:.70}

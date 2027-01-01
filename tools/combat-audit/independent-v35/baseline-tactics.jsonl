@@ -1,0 +1,9 @@
+{"map":0,"level":0,"weapon":1,"period":150,"jitter":15,"type":"closingJ","n":250,"wins":236,"loss":14,"timeout":0,"pre":126,"everEvaded":0,"kickTouch":0,"kickMiss":0,"kickJ":0,"afterGuard":110,"guarding":124}
+{"map":0,"level":0,"weapon":1,"period":150,"jitter":15,"type":"closingEJ","n":250,"wins":250,"loss":0,"timeout":0,"pre":129,"everEvaded":121,"kickTouch":124,"kickMiss":0,"kickJ":124,"afterGuard":0,"guarding":0}
+{"map":0,"level":0,"weapon":1,"period":150,"jitter":15,"type":"closeEJ","n":250,"wins":250,"loss":0,"timeout":0,"pre":125,"everEvaded":125,"kickTouch":125,"kickMiss":0,"kickJ":125,"afterGuard":0,"guarding":0}
+{"map":0,"level":1,"weapon":3,"period":150,"jitter":15,"type":"closingJ","n":250,"wins":250,"loss":0,"timeout":0,"pre":70,"everEvaded":52,"kickTouch":0,"kickMiss":0,"kickJ":0,"afterGuard":164,"guarding":164}
+{"map":0,"level":1,"weapon":3,"period":150,"jitter":15,"type":"closingEJ","n":250,"wins":250,"loss":0,"timeout":0,"pre":205,"everEvaded":42,"kickTouch":58,"kickMiss":0,"kickJ":58,"afterGuard":3,"guarding":3}
+{"map":0,"level":1,"weapon":3,"period":150,"jitter":15,"type":"closeEJ","n":250,"wins":250,"loss":0,"timeout":0,"pre":70,"everEvaded":180,"kickTouch":70,"kickMiss":0,"kickJ":70,"afterGuard":0,"guarding":0}
+{"map":0,"level":2,"weapon":6,"period":150,"jitter":15,"type":"closingJ","n":250,"wins":215,"loss":35,"timeout":0,"pre":38,"everEvaded":113,"kickTouch":0,"kickMiss":0,"kickJ":0,"afterGuard":131,"guarding":166}
+{"map":0,"level":2,"weapon":6,"period":150,"jitter":15,"type":"closingEJ","n":250,"wins":250,"loss":0,"timeout":0,"pre":250,"everEvaded":0,"kickTouch":236,"kickMiss":0,"kickJ":236,"afterGuard":0,"guarding":0}
+{"map":0,"level":2,"weapon":6,"period":150,"jitter":15,"type":"closeEJ","n":250,"wins":250,"loss":0,"timeout":0,"pre":250,"everEvaded":0,"kickTouch":250,"kickMiss":0,"kickJ":250,"afterGuard":0,"guarding":0}

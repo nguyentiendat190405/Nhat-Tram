@@ -1,0 +1,98 @@
+body,button,a,h1,h2,#names b{font-family:'Bút',serif}
+body{color:#fff0d3}
+#brand,#names img{filter:brightness(0) invert(1) sepia(.22) drop-shadow(0 2px 3px #100b0a77)}
+#help span{display:none}
+#hud kbd,#guide p,#guide dd{font-family:'Chữ',sans-serif;font-weight:500}
+#guide{background:linear-gradient(#fff2d977,#fff2d9cf),#fff0d1 url(paper.webp) center/cover;color:#251b14;border:1px solid #7a593b;box-shadow:inset 0 0 0 5px #fcf0d8,inset 0 0 0 6px #97744e69}
+#guide dt,#guide strong,#guide button:hover{color:#9d2016}
+#guide p,#guide dd,#guide button{color:#34241e;text-shadow:none;font-size:1em}
+#guide button{width:34px;height:34px}
+#go,#press button{background:none;isolation:isolate;clip-path:none;letter-spacing:0;height:2.8em}
+#go:before,#press button:before,header button:is(#red,#blue):before{mask:url(swipe.webp) center/100% 100% no-repeat;clip-path:none;border:0}
+#go:before,#press button:before{inset:0 -5%;background:#ad2015;z-index:-1}
+#go:hover:before,#press button:hover:before{background:#ca3024}
+#levels button.on,#select button.on{color:#ffda97}
+#levels button:focus-visible,button:focus-visible{outline:2px solid #cc5828}
+@media (max-height:520px){#go,#press button{height:2.22em}}
+#practice{font-family:'Bút',serif}
+#practice #cast{letter-spacing:0}
+body.practice #practice{background:linear-gradient(90deg,transparent,#150f0de0 9%,#150f0de0 90%,transparent)}
+#lock{color:#ffd485}#lock.free{color:#fff;opacity:.72}#lock.free circle:nth-child(2){display:none}
+#continue{color:#f9cd8c;margin-right:1em;padding:.75em}
+#stick{display:none;pointer-events:auto;width:clamp(95px,23vmin,145px);aspect-ratio:1;border-radius:50%;border:1px solid #fff2d388;background:#15101b4f;box-shadow:inset 0 0 0 6px #110d162a;touch-action:none}
+#knob{width:43%;aspect-ratio:1;border-radius:50%;border:1px solid #ffe1b9;background:#30232ab5;box-shadow:0 2px 7px #1a0e0c;pointer-events:none}
+#moves button,#press button{touch-action:none}
+#guide{max-width:680px}
+.duo #hud{display:none}
+#lock:focus-visible{outline:none}
+@media(pointer:coarse){
+ #stick{display:grid;place-items:center}#pad{display:none}
+ #hud{padding-inline:3vw;gap:1em;justify-content:space-between}
+ #mouse{gap:.6em}body.practice #practice{bottom:23%}
+}
+@media(max-width:570px){body.practice #practice{bottom:auto;top:17%}#names{top:9%}#hud{padding-inline:6vw}#moves{justify-content:space-between}}
+@media(max-height:500px){#names img{width:70px}#names{font-size:13px}header{gap:.8em}#hud{align-items:end}body.practice #practice{bottom:16%}}
+#pad2{display:none}
+@media(pointer:coarse){
+ .duo #hud,.duo #pad2{display:flex;justify-content:space-between;align-items:center;gap:.3em;padding:0 3vw;font-size:14px}
+ .duo #pad2{position:fixed;left:0;right:0;top:14%;pointer-events:none}
+ .duo #pad2 button,.duo #hud button{pointer-events:auto;background:#1e171b85;padding:.65em .5em;border-bottom:1px solid #ffd88e;border-radius:0}
+ .duo #moves{position:static;width:auto;gap:.28em}
+ .duo #moves button[data-key="r"] span{font-size:0}
+ .duo #moves button[data-key="r"] span:after{content:"Chiêu";font-size:14px}
+ .duo #stick,#stick2{display:grid;place-items:center;pointer-events:auto;width:clamp(63px,16vmin,98px);aspect-ratio:1;border-radius:50%;border:1px solid #fff2d388;background:#15101b4f}
+ #knob2{width:43%;aspect-ratio:1;border-radius:50%;border:1px solid #ffe1b9;background:#90362ab5;pointer-events:none}
+}
+@media(max-height:525px){#panel{bottom:1%}#go{height:2.04em}#levels{margin-top:0}#levels button{padding:.12em .42em}}
+#lensMark{stroke:#ffda92;stroke-width:1.7}
+@media(max-width:820px){header{gap:.67em}#names{gap:.63em}}
+@media(max-width:700px){#names{top:11%;font-size:13px;gap:.6em}#names img{width:68px}header{top:1%;gap:.38em}header button,header a{width:34px;justify-content:center}}
+@media(max-width:480px){#names{top:8%}body.practice #practice{top:14%}}
+
+body.practice #practice #clash{color:#aaffed}
+@media(max-width:600px){body.practice #practice{font-size:clamp(11px,3.25vw,15px);gap:.4em;padding:.4em .3em}body.practice #practice a{padding-left:.37em}}
+/* Same UI asset family as the home menu. */
+#go,#press button,header button:is(#red,#blue){position:relative;isolation:isolate;color:#fff2d8;filter:none;text-shadow:0 1px 4px #1b112c}
+#go:before,#press button:before,header button:is(#red,#blue):before{mask:none!important;background:url(menu-select.webp) center/100% 100% no-repeat!important;clip-path:none!important;opacity:1}
+.linhqua-icon{display:inline-block;width:1.8em;height:1.8em;object-fit:contain;vertical-align:middle}
+#go:before,#press button:before,header button:is(#red,#blue):before{background:linear-gradient(155deg,#4b3157,#21152d)!important;border:1px solid #deb77b!important;box-shadow:inset 0 0 0 2px #25182f,inset 0 0 0 3px #caa16b55!important}
+
+/* Keep the two sets of touch controls disjoint, including narrow phones. */
+@media (pointer:coarse){
+ .duo #pad2{top:max(15%,64px)}
+ .duo #pad2 button.cool{opacity:.55}
+ .duo #hud #dash{position:relative;inset:auto}
+ .duo #hud #dash span{font-size:0}
+ .duo #hud #dash span:after{content:'Lao';font-size:14px}
+ .duo #press{bottom:43%}
+ .duo #moves,.duo #mouse{gap:.3em}
+ @media(max-width:570px){
+  .duo #hud,.duo #pad2{padding:0 2vw;gap:.24em;display:grid;grid-template-columns:clamp(63px,21vw,98px) repeat(4,minmax(0,1fr));grid-auto-rows:minmax(37px,auto)}
+  .duo #stick,.duo #stick2{grid-row:span 2;width:100%}
+  .duo #hud #mouse,.duo #hud #moves{display:contents}
+  .duo #hud button,.duo #pad2 button{justify-content:center;padding:.4em .12em;min-height:36px}
+  .duo #hud #dash{position:static}
+  .duo #pad2{top:max(16%,78px)}
+ }
+}
+@media(max-height:500px) and (min-width:571px) and (pointer:coarse){
+ body.practice #practice{bottom:max(19%,58px)}
+ .duo #pad2{top:max(15%,50px)}
+}
+#names img,#brand{filter:drop-shadow(0 2px 4px #100b196e)!important;object-fit:contain}
+#names img{width:clamp(86px,12vw,169px);height:clamp(54px,11vh,105px);}
+@media(max-height:500px){#names img{width:76px;height:50px}}
+body:not(.duo) #moves{gap:clamp(.55em,1.8vw,1.8em)}
+@media(max-width:1020px){body:not(.duo) #hud{gap:1em;font-size:14px}}
+@media(max-width:840px),(pointer:coarse){
+ #hud #moves button:is([data-key=f],[data-key=g]) span{font-size:0}
+ #moves #signature:after{content:'Kiếm';font-size:14px}
+ #moves #dragon:after{content:'Rồng';font-size:14px}
+}
+@media(max-width:570px){
+ body:not(.duo) #moves{gap:.28em;justify-content:space-between;left:5%}
+ body:not(.duo) #moves button{gap:.25em;font-size:12px}
+ #moves button[data-key=r] span{font-size:0}
+ #moves button[data-key=r] span:after{content:'Chiêu';font-size:14px}
+}
+@media(max-width:440px){#hud #moves kbd{display:none}}

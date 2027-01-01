@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Nhất Trảm</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body><main id="stage">
+<div id="scenery"><video id="maple" muted playsinline loop preload="none" poster="maple-still.webp" aria-hidden="true"><source src="maple-wind.webm" type="video/webm"><source src="maple-wind.mp4" type="video/mp4"></video></div><div id="shade"></div>
+<canvas id="models"></canvas><canvas id="flat" hidden></canvas><canvas id="silk" hidden></canvas>
+<canvas id="glints" aria-hidden="true"></canvas>
+<header>
+<button class="logo" data-act="home" aria-label="Trang chính"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 5 3 16l11 11M4 16h25"/></svg></button>
+<button class="pause round" data-act="pause" aria-label="Tạm dừng"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M8 5v14M16 5v14"/></svg></button><nav><button data-act="banner">Cầu kiếm</button><button data-act="vault">Kiếm các</button><button data-act="modes">Vào trận</button></nav>
+<div id="purse"><button data-act="gift" aria-label="Túi Linh Quả" id="coins"></button><button class="guidebtn" title="Thông tin game" data-act="help" aria-label="Thông tin game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></svg><span>Thông tin game</span></button><button id="volume" class="round" aria-label="Âm thanh" data-act="sound"></button></div>
+</header>
+<section id="screen"></section><canvas id="fx"></canvas><div id="layer"></div><div id="note" role="status"></div>
+</main><script src="app.js"></script></body></html>

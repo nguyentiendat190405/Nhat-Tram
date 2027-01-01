@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-510 -510 1020 1020" fill="none">
+<defs>
+ <linearGradient id="all" x1=".7" y1=".05" x2=".3" y2="1">
+   <stop stop-color="#ffd26c"/><stop offset=".19" stop-color="#fff3bb"/><stop offset=".36" stop-color="#86ffff"/><stop offset=".57" stop-color="#ae9bff"/><stop offset=".73" stop-color="#ffcfed"/><stop offset=".88" stop-color="#75faff"/><stop offset="1" stop-color="#ffdba4"/>
+ </linearGradient>
+ <linearGradient id="gold" x1="0" x2="1" y2=".55">
+   <stop stop-color="#c98342"/><stop offset=".15" stop-color="#ffe8ac"/><stop offset=".28" stop-color="#fff"/><stop offset=".45" stop-color="#e29a49"/><stop offset=".74" stop-color="#fff4ae"/><stop offset="1" stop-color="#e69c43"/>
+ </linearGradient>
+ <radialGradient id="ether"><stop stop-color="#021124" stop-opacity=".96"/><stop offset=".52" stop-color="#021125" stop-opacity=".93"/><stop offset=".74" stop-color="#123560" stop-opacity=".76"/><stop offset=".86" stop-color="#1679a4" stop-opacity=".46"/><stop offset=".925" stop-color="#8b64ef" stop-opacity=".22"/><stop offset="1" stop-color="#051532" stop-opacity="0"/></radialGradient>
+ <radialGradient id="stone" cx=".32" cy=".22" r=".8"><stop stop-color="white"/><stop offset=".25" stop-color="#ffffff" stop-opacity=".42"/><stop offset=".66" stop-color="#161852" stop-opacity=".55"/><stop offset=".93" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#ffffff" stop-opacity=".9"/></radialGradient>
+ <radialGradient id="mist"><stop stop-color="#fff"/><stop offset=".16" stop-color="#ffffff" stop-opacity=".9"/><stop offset=".46" stop-color="#ecfcff" stop-opacity=".32"/><stop offset="1" stop-color="#d2eeff" stop-opacity="0"/></radialGradient>
+ <mask id="nebula" maskUnits="userSpaceOnUse" x="-110" y="-110" width="220" height="220"><circle r="110" fill="url(#mist)"/></mask><path id="spike" d="M0 -475 6 -462 17 -455 6 -450 0 -433 -6 -450 -17 -455 -6 -462Z" fill="url(#gold)" stroke="#ffebb0" stroke-width="2"/>
+ <g id="spire">
+   <use xlink:href="#spike" transform="rotate(11.25) scale(.62 1)"/>
+   <use xlink:href="#spike" transform="rotate(22.5)"/>
+   <use xlink:href="#spike" transform="rotate(33.75) scale(.62 1)"/>
+   <path d="M17 -450Q123 -440 151 -364 Q180 -415 220 -342 Q279 -350 307 -323 M55 -433Q165 -311 180 -209 Q222 -300 264 -321" stroke="currentColor" stroke-width="2.4"/>
+   <path d="M14 -423 Q119 -449 156 -324 C151 -361 205 -385 206 -343 C208 -323 183 -324 189 -342 Q194 -350 198 -342 M109 -380 Q131 -367 137 -344 L128 -358 108 -354 123 -365Z" stroke="url(#gold)" stroke-width="2"/>
+   <path d="M141 -341Q172 -315 123 -247 Q107 -302 141 -341Z M141 -341Q125 -288 130 -235" stroke="#fef6cb" stroke-width="1.8"/>
+   <path d="m0 -397C-43 -371 -97 -310 -130 -225 Q-88 -266 0 -286 Q88 -266 130 -225C97 -310 43 -371 0 -397Z" stroke="currentColor" stroke-width="2.2" opacity=".72"/>
+   <path d="M0 -448C-12 -420 -79 -435 -76 -359 C-76 -302 -24 -304 0 -274 C24 -304 76 -302 76 -359 C79 -435 12 -420 0 -448Z" stroke="url(#gold)" stroke-width="3"/>
+   <path d="M0 -478Q-10 -447 -43 -439 L-17 -438 0 -415 17 -438 43 -439 Q10 -447 0 -478Z" fill="url(#gold)" stroke="#ffefb2" stroke-width="2"/>
+   <path d="M0 -473 -10 -447 0 -430 10 -447Z" fill="currentColor" stroke="#fff" stroke-width="2"/>
+   <g transform="translate(0 -359)">
+    <circle r="110" fill="currentColor" mask="url(#nebula)"/>
+    <circle r="60" fill="#070e2e" stroke="url(#gold)" stroke-width="4"/>
+    <circle r="54" stroke="currentColor" stroke-width="2" stroke-dasharray="1 5"/>
+    <circle r="47" fill="currentColor"/><circle r="46" fill="url(#stone)" stroke="#fff5c9" stroke-width="1.4"/>
+    <g stroke="#ffefb6" stroke-width="1.6">
+     <path id="leaf" d="M0 -43C-3 -32 -25 -29 0 0 C25 -29 3 -32 0 -43Z M0 -41V0"/>
+     <use xlink:href="#leaf" transform="rotate(45)"/><use xlink:href="#leaf" transform="rotate(90)"/><use xlink:href="#leaf" transform="rotate(135)"/><use xlink:href="#leaf" transform="rotate(180)"/><use xlink:href="#leaf" transform="rotate(225)"/><use xlink:href="#leaf" transform="rotate(270)"/><use xlink:href="#leaf" transform="rotate(315)"/>
+    </g>
+    <circle r="20" fill="url(#mist)"/><circle r="6" fill="#fff"/>
+   </g>
+   <path d="m0 -302 9 20 -9 23 -9 -23Z" fill="url(#gold)"/>
+   <circle cx="143" cy="-342" r="25" fill="url(#mist)"/>
+   <circle cx="172" cy="-410" r="4" fill="white"/>
+   <circle cx="99" cy="-391" r="3" fill="#ffd568"/>
+   <circle cx="106" cy="-409" r="3" fill="#fff"/>
+   <circle cx="113" cy="-403" r="1.8" fill="#fff"/>
+ </g>
+</defs>
+<circle r="506" fill="url(#ether)"/>
+<g stroke="url(#all)">
+ <circle r="465" stroke-width="1.4" stroke-dasharray="2 6"/>
+ <circle r="456" stroke-width="6"/><circle r="448" stroke-width="2"/>
+ <circle r="426" stroke-width="1.5" opacity=".6"/>
+ <circle r="332" stroke-width="1.4" opacity=".65"/>
+ <circle r="267" stroke-width="1" stroke-dasharray="7 9" opacity=".6"/>
+</g>
+<use xlink:href="#spire" color="#ffcf54"/>
+<use xlink:href="#spire" transform="rotate(45)" color="#ffa957"/>
+<use xlink:href="#spire" transform="rotate(90)" color="#c99aff"/>
+<use xlink:href="#spire" transform="rotate(135)" color="#68dfff"/>
+<use xlink:href="#spire" transform="rotate(180)" color="#ffe8ab"/>
+<use xlink:href="#spire" transform="rotate(225)" color="#a980ff"/>
+<use xlink:href="#spire" transform="rotate(270)" color="#55ffef"/>
+<use xlink:href="#spire" transform="rotate(315)" color="#ee99ff"/>
+<circle r="274" fill="url(#ether)" opacity=".5"/>
+</svg>

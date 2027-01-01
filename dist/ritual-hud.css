@@ -1,0 +1,78 @@
+/* One calligraphic beat, above the fighters' eyeline. The actual arena stays
+   visible during the salute: no backing card, glow cloud or full-screen flash. */
+#nt-ritual-cue {
+  position: fixed;
+  top: 29%;
+  left: 50%;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  white-space: nowrap;
+  color: #fff0ca;
+  font-family: 'Bút', Lora, Georgia, serif;
+  font-size: clamp(52px, 11vmin, 114px);
+  line-height: .98;
+  font-weight: 700;
+  font-optical-sizing: auto;
+  font-variant-numeric: lining-nums tabular-nums;
+  -webkit-text-stroke: .038em #412d23;
+  paint-order: stroke fill;
+  text-shadow: 0 .032em 0 #bfa173, 0 .05em .055em #1e151a, 0 .015em .12em #21181b;
+}
+#nt-ritual-cue[hidden] { display: none !important; }
+.nt-ritual-glyph {
+  display: block;
+  transform-origin: 50% 72%;
+  animation: nt-ritual-number 180ms cubic-bezier(.16,.77,.3,1) both;
+}
+#nt-ritual-cue[data-state="start"] {
+  font-size: clamp(38px, 8.8vmin, 89px);
+  font-weight: 800;
+  color: #ffe2a0;
+}
+#nt-ritual-cue[data-state="start"] .nt-ritual-glyph {
+  /* Half a trailing track on either side keeps the printed word optically centered. */
+  letter-spacing: .048em;
+  text-indent: .048em;
+  animation: nt-ritual-start 330ms cubic-bezier(.16,.77,.3,1) both;
+}
+@keyframes nt-ritual-number {
+  from { opacity: .35; transform: translateY(.10em) scale(.94); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes nt-ritual-start {
+  0%   { opacity: .55; transform: scale(.94); }
+  40%  { opacity: 1; transform: scale(1.035); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@media (max-height: 480px) {
+  #nt-ritual-cue { top: 32%; font-size: clamp(38px, 11vmin, 50px); }
+  #nt-ritual-cue[data-state="start"] { font-size: clamp(30px, 8.8vmin, 40px); }
+}
+/* Compact landscape displays retain the emblem and Kiếm Ý seats in the
+   upper band. Keep even the numeral's ascender below that band. */
+@media (min-width: 571px) and (max-width: 700px) {
+  #nt-ritual-cue { top: max(29%, calc(11% + clamp(54px, 11vh, 105px) + clamp(40px, 7.3vmin, 80px))); }
+}
+@media (min-width: 571px) and (max-width: 700px) and (max-height: 480px) {
+  #nt-ritual-cue { top: max(32%, calc(11% + 50px + 36px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nt-ritual-cue .nt-ritual-glyph,
+  #nt-ritual-cue[data-state="start"] .nt-ritual-glyph { animation: none; }
+}
+/* Two-player touch seats put the second thumb pad at the top of the arena.
+   Reserve its full two-row footprint even at the instant controls go live. */
+@media (pointer: coarse) {
+  body.duo #nt-ritual-cue { top: max(31%, calc(max(15%, 64px) + clamp(63px, 16vmin, 98px) + clamp(32px, 6.6vmin, 73px))); }
+}
+@media (pointer: coarse) and (max-width: 570px) {
+  body.duo #nt-ritual-cue { top: max(32%, calc(max(16%, 78px) + clamp(78px, 21vw, 98px) + 38px)); }
+}
+@media (pointer: coarse) and (max-height: 500px) and (min-width: 571px) {
+  body.duo #nt-ritual-cue { top: max(38%, calc(max(15%, 50px) + clamp(63px, 16vmin, 98px) + 32px)); }
+}

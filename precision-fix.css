@@ -1,0 +1,149 @@
+/* User review: replace oversized decorative select with a measured, 3-slice
+   frame. The central panel stretches; the original gold finials do not. */
+#stage.home .front{
+ --row:clamp(43px,8.05dvh,57px);
+ --select-h:calc(var(--row) - 8px);
+ --select-w:clamp(178px,15.8vw,222px);
+ --select-cap:calc(var(--select-h)*.76);
+ position:absolute;inset:0 auto 0 3.8%;width:35%;
+ justify-content:center;align-items:center;gap:clamp(5px,1.7vh,18px);
+}
+#stage.home .inkTitle{
+ display:block;position:static;aspect-ratio:3/2;
+ width:min(85%,44vh,340px);height:auto;max-height:none;
+ background:url(title-ink.webp) center/contain no-repeat;
+ margin:0;transform:none;mix-blend-mode:normal;
+ filter:drop-shadow(0 3px 4px #42233123);flex:none;
+}
+#stage.home .paths{width:var(--select-w);max-width:100%;gap:4px;align-items:center;}
+#stage.home .dojoLink{
+ width:100%;height:var(--row);min-height:0;
+ display:grid;grid-template-columns:clamp(20px,3.1vh,29px) max-content;
+ justify-content:center;align-content:center;align-items:center;
+ column-gap:7px;padding:0!important;margin:0;position:relative;
+ font:700 clamp(16px,3.04vh,23px)/1.04 var(--book);
+ letter-spacing:0;transform:none!important;isolation:isolate;
+}
+#stage.home .dojoLink span{min-width:0;text-align:center;position:relative;z-index:1;line-height:1.04;}
+#stage.home .dojoLink .menu-icon,
+#stage.home .dojoLink:is(.primaryLink,:hover,:focus-visible) .menu-icon{
+ width:clamp(20px,3.1vh,29px)!important;
+ height:clamp(20px,3.1vh,29px)!important;
+ margin:0;position:relative;z-index:1;object-fit:contain;flex:none;
+}
+#stage.home .dojoLink:before,
+#stage.home .dojoLink.primaryLink:before,
+#stage.home .dojoLink:is(:hover,:focus-visible):before{
+ content:"";display:block;box-sizing:border-box;position:absolute;
+ top:calc(50% - var(--select-h)*.09);left:50%;right:auto;bottom:auto;
+ width:100%;height:var(--select-h);aspect-ratio:auto;
+ transform:translate(-50%,-50%)!important;
+ transform-origin:center;background:none!important;mask:none!important;
+ border-style:solid;border-color:transparent;
+ border-width:0 var(--select-cap);
+ border-image-source:url(menu-select.webp);
+ border-image-slice:0 214 fill;
+ border-image-width:0 var(--select-cap);
+ border-image-outset:0;
+ border-image-repeat:stretch;
+ opacity:0;transition:opacity .13s ease-out;
+ pointer-events:none;z-index:-1;
+}
+#stage.home .dojoLink.primaryLink:before,#stage.home .dojoLink:is(:hover,:focus-visible):before{opacity:1;}
+#stage.home .paths:has(.dojoLink:is(:hover,:focus-visible):not(.primaryLink)) .primaryLink:not(:hover):not(:focus-visible):before{opacity:0;}
+#stage.home .dojoLink:focus-visible{outline:2px solid #672e97;outline-offset:-1px;border-radius:5px}
+#stage.home .dojoLink.primaryLink,#stage.home .dojoLink:is(:hover,:focus-visible){color:#fff9ea;text-shadow:0 1px 2px #10051c;}
+/* Hero and thumbnails should be crisp, not blurred by global filters or mask
+   scaling. Preserve all source texture detail after restoration.
+   Use native object-fit/cover with sharp image, darken only behind controls. */
+#stage:is(.banner,.vault) #scenery{filter:none!important;image-rendering:auto;transform:none!important;}
+#stage:is(.banner,.vault) #shade{backdrop-filter:none!important;}
+#stage.banner #scenery{background-size:cover;background-position:center;}
+#stage.vault #scenery{background-size:cover;}
+#stage .rr-ritual .rr-art{filter:none;}
+/* Better visual clarity on the actual high rank item; no blur from entering
+   transitions, and confine original rotating aura to the sword instead of text. */
+#stage .wishmain .inspectBig .paired{animation:float 6s ease-in-out infinite;}
+#stage.banner[data-grade="7"] .wishmain .inspectBig:before{width:min(61%,37vh);opacity:.40;}
+#stage.banner .wishmain .kname,.vault .kname{animation:none;}
+#stage.vault .exhibit .inspectBig .paired{animation:float 6s ease-in-out infinite}
+@media(orientation:portrait){
+ #stage.home .front{--row:clamp(42px,7dvh,55px);--select-w:clamp(180px,59vw,224px);inset:0;width:100%;justify-content:flex-end;padding-bottom:max(4dvh,env(safe-area-inset-bottom));gap:1.1vh;}
+ #stage.home .inkTitle{position:absolute;left:10%;top:10%;width:min(65vw,32dvh,270px);}
+ #stage.home .paths{width:var(--select-w);gap:4px;}
+ #stage.home .dojoLink{font-size:clamp(16px,4.6vw,22px);column-gap:6px;grid-template-columns:25px max-content;}
+ #stage.home .dojoLink .menu-icon,#stage.home .dojoLink:is(.primaryLink,:hover,:focus-visible) .menu-icon{width:25px!important;height:25px!important}
+}
+@media(orientation:landscape) and (max-height:530px){
+ #stage.home .front{--row:clamp(32px,9dvh,44px);--select-w:clamp(160px,40dvh,204px);gap:4px;}
+ #stage.home .inkTitle{width:min(78%,39vh,245px);}
+ #stage.home .paths{width:var(--select-w);gap:2px;}
+ #stage.home .dojoLink{font-size:clamp(14px,4dvh,18px);column-gap:5px;}
+ #stage.home .dojoLink .menu-icon,#stage.home .dojoLink:is(.primaryLink,:hover,:focus-visible) .menu-icon{width:clamp(18px,4.7vh,23px)!important;height:clamp(18px,4.7vh,23px)!important;}
+}
+@media(prefers-reduced-motion:reduce){#stage .wishmain .inspectBig .paired,#stage.vault .exhibit .inspectBig .paired{animation:none!important}}
+/* Actual owner viewport is 1360×647. Allocate 3 separate rows to avoid
+   covering the sheath with the buttons and stop the footer eating the hero. */
+@media(orientation:landscape) and (min-height:531px) and (max-height:740px){
+ #stage.banner .wish{min-height:0;grid-template-rows:minmax(0,1fr) auto;}
+ #stage.banner .wishmain{
+   display:grid;grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto;
+   align-items:center;justify-items:center;gap:5px;padding:6px 1vw 10px;
+   min-height:0;height:100%;
+ }
+ #stage.banner .wishmain .kname{position:relative;width:100%;max-width:none;}
+ #stage.banner .wishmain .kname h1{font-size:clamp(30px,6.1vh,45px);margin:.07em auto;}
+ #stage.banner .wishmain .kcall{font-size:16px;}
+ #stage.banner .wishmain .kcall .seal-skill-icon{width:30px;height:30px;}
+ #stage.banner .wishmain .metalmark{font-size:19px;}
+ #stage.banner[data-grade="7"] .wishmain .metalmark{font-size:24px;padding:.45em .9em .11em;min-height:39px;}
+ #stage.banner .wishmain .inspectBig{height:100%;min-height:0;margin:0;overflow:visible;}
+ #stage.banner .wishmain .inspectBig .paired,
+ #stage.banner[data-grade="7"] .wishmain .inspectBig .paired{
+   width:min(100%,70vh);max-width:none;transform:rotate(-4deg);
+   animation:none;
+ }
+ #stage.banner[data-grade="7"] .wishmain .inspectBig:before{width:min(53%,32vh);}
+ #stage.banner .wishmain .quick{align-self:center;margin:0;padding:0;gap:6px;}
+ #stage.banner .wishmain .quick button{font-size:14px;min-height:39px;padding:.48em .8em;line-height:1.1;}
+ #stage.banner .wishbase{padding:10px 4% 12px;gap:3vw;align-items:center;}
+ #stage.banner .lineup .tray{height:clamp(72px,13.1vh,92px);}
+ #stage.banner .roll .split{min-height:25px;}
+ #stage.banner .roll .reckon{margin:5px 0 10px;}
+ #stage.banner .roll .pairs .paint{min-height:42px;padding:.53em .3em;font-size:16px;}
+ #stage.banner .roll .tools{margin-top:8px;font-size:13px;}
+ #stage.banner .roll .tools button{font-size:13px;}
+ #stage.vault .forge{padding:2vh 3.7vw;}
+ #stage.vault .cabinet{padding:12px;gap:10px;}
+ #stage.vault .storage{grid-auto-rows:clamp(98px,21vh,150px);}
+ #stage.vault .exhibit .kname h1{font-size:clamp(30px,6.2vh,45px);}
+ #stage.vault .exhibit .inspectBig .paired{width:min(90%,74vh);transform:rotate(-8deg);animation:none;}
+ #stage.vault .spec .split strong{font-size:19px;}
+}
+#stage.banner:is([data-grade="4"],[data-grade="5"],[data-grade="6"]) #shade{
+ background:linear-gradient(180deg,#0a071d54 0%,transparent 23%,transparent 70%,#110a23b2 100%),linear-gradient(90deg,transparent 12%,transparent 33%,#100a2a85 57%,#09091ad9 100%);
+}
+#stage.banner:is([data-grade="4"],[data-grade="5"],[data-grade="6"]) .wishmain .inspectBig .paired{
+ filter:drop-shadow(0 5px 6px #08041ae6) drop-shadow(0 0 5px color-mix(in srgb,var(--accent) 60%,transparent));
+}
+@media(orientation:landscape) and (min-height:531px) and (max-height:740px){
+ #stage.banner .wishmain .inspectBig .paired{width:min(100%,85vh)}
+ #stage.banner[data-grade="7"] .wishmain .inspectBig .paired{width:min(100%,82vh)}
+}
+@media(max-aspect-ratio:4/5){
+ #stage.banner:is([data-grade="4"],[data-grade="5"],[data-grade="6"]) #shade{background:linear-gradient(180deg,#0a071e42,transparent 27%,#100a26a8 55%,#130e28 80%)}
+}
+@media(orientation:landscape) and (min-height:531px) and (max-height:740px){
+ #stage.banner[data-grade="7"] .wishmain .inspectBig .paired{width:min(100%,88vh);transform:rotate(-1.5deg)}
+ #stage.vault .forge{height:100%;min-height:0;grid-template-rows:minmax(0,1fr);}
+ #stage.vault .exhibit{display:grid;grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;align-items:center;height:100%;min-height:0;gap:6px;padding:0;}
+ #stage.vault .exhibit .kname{margin:0;}
+ #stage.vault .exhibit .kname h1{margin:.08em auto;}
+ #stage.vault .exhibit .inspectBig{height:100%;min-height:0;width:100%;align-self:stretch;}
+ #stage.vault .exhibit .onStand img{width:auto;max-width:100%;height:100%;max-height:100%;object-fit:contain;align-self:center;}
+ #stage.vault .exhibit .inspectBig .paired{width:min(96%,76vh);transform:rotate(-5deg);}
+ #stage.vault .exhibit .spec{margin:0;padding:0 0 2px;align-self:end;width:min(95%,37em);}
+ #stage.vault .exhibit .spec .split{margin:0 0 7px;}
+ #stage.vault .exhibit .spec .pairs .paint{height:43px;min-height:43px;padding:.48em .5em;font-size:16px;}
+ #stage.vault .cabinet{min-height:0;max-height:100%;align-self:center;overflow:auto;}
+}

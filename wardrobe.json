@@ -1,0 +1,381 @@
+{
+  "katana": [
+    {
+      "rank": "D",
+      "name": "Sơ Thiết",
+      "color": "#e3eff8",
+      "skill": "Trực Trảm",
+      "clip": "SoThiet",
+      "cooldown": 3.2,
+      "reach": 1.46,
+      "hits": [
+        0.26
+      ],
+      "cues": [
+        {
+          "time": 0.26,
+          "power": 0.79,
+          "kind": "cut"
+        }
+      ]
+    },
+    {
+      "rank": "C",
+      "name": "Trúc Ảnh",
+      "color": "#81ffbb",
+      "skill": "Hồi Trúc",
+      "clip": "TrucAnh",
+      "cooldown": 4,
+      "reach": 1.8,
+      "hits": [
+        0.42
+      ],
+      "cues": [
+        {
+          "time": 0.42,
+          "power": 1.0,
+          "kind": "cut"
+        }
+      ]
+    },
+    {
+      "rank": "B",
+      "name": "Nguyệt Ảnh",
+      "color": "#dceaff",
+      "skill": "Phi Yến",
+      "clip": "ThanhVu",
+      "cooldown": 4.8,
+      "reach": 1.69,
+      "hits": [
+        0.53
+      ],
+      "cues": [
+        {
+          "time": 0.53,
+          "power": 1.0,
+          "kind": "cut"
+        }
+      ]
+    },
+    {
+      "rank": "S",
+      "name": "Xích Liên",
+      "color": "#ff6769",
+      "skill": "Liên Hoàn",
+      "clip": "XichLien",
+      "cooldown": 5.5,
+      "reach": 1.7,
+      "hits": [
+        0.44,
+        0.9
+      ],
+      "cues": [
+        {
+          "time": 0.44,
+          "power": 0.92,
+          "kind": "cut"
+        },
+        {
+          "time": 0.9,
+          "power": 1.19,
+          "kind": "cut"
+        }
+      ]
+    },
+    {
+      "rank": "S+",
+      "name": "Phượng Dực",
+      "color": "#ffb54d",
+      "skill": "Phượng Vũ",
+      "clip": "PhuongDuc",
+      "cooldown": 5.8,
+      "reach": 2.46,
+      "hits": [
+        0.72
+      ],
+      "cues": [
+        {
+          "time": 0.72,
+          "power": 1.23,
+          "kind": "cut"
+        }
+      ]
+    },
+    {
+      "rank": "SS",
+      "name": "Tử Nguyệt",
+      "color": "#caa1ff",
+      "skill": "Khuyết Nguyệt",
+      "clip": "TuNguyet",
+      "cooldown": 6,
+      "reach": 1.86,
+      "hits": [
+        0.66
+      ],
+      "cues": [
+        {
+          "time": 0.66,
+          "power": 1.0,
+          "kind": "cut"
+        }
+      ]
+    },
+    {
+      "rank": "SSS",
+      "name": "Diệm La",
+      "color": "#ff5921",
+      "skill": "Phá Trận",
+      "clip": "DiemLa",
+      "cooldown": 6,
+      "reach": 2.15,
+      "hits": [
+        0.76
+      ],
+      "cues": [
+        {
+          "time": 0.76,
+          "power": 1.6,
+          "kind": "cut"
+        }
+      ]
+    },
+    {
+      "rank": "UR+",
+      "name": "Long Ngâm",
+      "color": "#73ffe1",
+      "skill": "Bạch Long Xuất Hải",
+      "clip": "LongNgam",
+      "cooldown": 7,
+      "reach": 1.92,
+      "hits": [
+        0.55,
+        1.01
+      ],
+      "cues": [
+        {
+          "time": 0.55,
+          "power": 1.05,
+          "kind": "cut"
+        },
+        {
+          "time": 1.01,
+          "power": 1.55,
+          "kind": "cut"
+        }
+      ]
+    }
+  ],
+  "clothes": [
+    [
+      "Hắc Y",
+      "#252642",
+      "#e53642",
+      1
+    ],
+    [
+      "Bạch Y",
+      "#e7ecdf",
+      "#109992",
+      3.5
+    ],
+    [
+      "Thanh Trúc",
+      "#126567",
+      "#fed68e",
+      1.8
+    ],
+    [
+      "Tử Vân",
+      "#805197",
+      "#eab3eb",
+      2
+    ],
+    [
+      "Chu Sa",
+      "#ab302d",
+      "#ffb138",
+      1.9
+    ],
+    [
+      "Lam Hải",
+      "#224988",
+      "#90e1ff",
+      1.8
+    ]
+  ],
+  "cues": {
+    "Shomen": [
+      {
+        "time": 0.387,
+        "power": 1.27,
+        "kind": "cut"
+      }
+    ],
+    "Block": [
+      {
+        "time": 0.128,
+        "power": 1.0,
+        "kind": "guard"
+      }
+    ],
+    "Bind": [
+      {
+        "time": 0.14,
+        "power": 0.95,
+        "kind": "guard"
+      },
+      {
+        "time": 0.57,
+        "power": 0.69,
+        "kind": "guard"
+      }
+    ],
+    "Uke": [
+      {
+        "time": 0.152,
+        "power": 1.0,
+        "kind": "guard"
+      }
+    ],
+    "RenUke": [
+      {
+        "time": 0.13,
+        "power": 0.59,
+        "kind": "guard"
+      },
+      {
+        "time": 0.366,
+        "power": 0.77,
+        "kind": "guard"
+      },
+      {
+        "time": 0.642,
+        "power": 0.87,
+        "kind": "guard"
+      },
+      {
+        "time": 0.91,
+        "power": 1.14,
+        "kind": "guard"
+      }
+    ],
+    "Yoko": [
+      {
+        "time": 0.365,
+        "power": 1.0,
+        "kind": "cut"
+      }
+    ],
+    "Sanren": [
+      {
+        "time": 0.326,
+        "power": 0.79,
+        "kind": "cut"
+      },
+      {
+        "time": 0.659,
+        "power": 0.93,
+        "kind": "cut"
+      },
+      {
+        "time": 1.215,
+        "power": 1.37,
+        "kind": "cut"
+      }
+    ],
+    "Tsuki": [
+      {
+        "time": 0.317,
+        "power": 1.0,
+        "kind": "cut"
+      }
+    ],
+    "MaeGeri": [
+      {
+        "time": 0.436,
+        "power": 1.0,
+        "kind": "kick"
+      }
+    ],
+    "TobiGeri": [
+      {
+        "time": 0.557,
+        "power": 1.0,
+        "kind": "kick"
+      }
+    ],
+    "TobiKiri": [
+      {
+        "time": 0.763,
+        "power": 1.39,
+        "kind": "cut"
+      }
+    ],
+    "SoThiet": [
+      {
+        "time": 0.26,
+        "power": 0.79,
+        "kind": "cut"
+      }
+    ],
+    "TrucAnh": [
+      {
+        "time": 0.42,
+        "power": 1.0,
+        "kind": "cut"
+      }
+    ],
+    "ThanhVu": [
+      {
+        "time": 0.53,
+        "power": 1.0,
+        "kind": "cut"
+      }
+    ],
+    "XichLien": [
+      {
+        "time": 0.44,
+        "power": 0.92,
+        "kind": "cut"
+      },
+      {
+        "time": 0.9,
+        "power": 1.19,
+        "kind": "cut"
+      }
+    ],
+    "PhuongDuc": [
+      {
+        "time": 0.72,
+        "power": 1.23,
+        "kind": "cut"
+      }
+    ],
+    "TuNguyet": [
+      {
+        "time": 0.66,
+        "power": 1.0,
+        "kind": "cut"
+      }
+    ],
+    "DiemLa": [
+      {
+        "time": 0.76,
+        "power": 1.6,
+        "kind": "cut"
+      }
+    ],
+    "LongNgam": [
+      {
+        "time": 0.55,
+        "power": 1.05,
+        "kind": "cut"
+      },
+      {
+        "time": 1.01,
+        "power": 1.55,
+        "kind": "cut"
+      }
+    ]
+  }
+}

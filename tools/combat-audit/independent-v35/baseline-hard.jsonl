@@ -1,0 +1,6 @@
+{"map":0,"level":2,"weapon":6,"type":"Space","period":150,"jitter":50,"n":500,"wins":492,"loss":8,"timeout":0,"pre":205,"everEvaded":5,"kickTouch":0,"kickMiss":0,"kickJ":0,"afterGuard":287,"guarding":288}
+{"map":0,"level":2,"weapon":6,"type":"Space","period":250,"jitter":67,"n":500,"wins":482,"loss":18,"timeout":0,"pre":196,"everEvaded":3,"kickTouch":0,"kickMiss":0,"kickJ":0,"afterGuard":286,"guarding":288}
+{"map":0,"level":2,"weapon":6,"type":"Space","period":350,"jitter":100,"n":500,"wins":465,"loss":35,"timeout":0,"pre":188,"everEvaded":3,"kickTouch":0,"kickMiss":0,"kickJ":0,"afterGuard":277,"guarding":288}
+{"map":0,"level":2,"weapon":6,"type":"Space","period":500,"jitter":125,"n":500,"wins":439,"loss":61,"timeout":0,"pre":189,"everEvaded":2,"kickTouch":0,"kickMiss":0,"kickJ":0,"afterGuard":250,"guarding":288}
+{"map":0,"level":2,"weapon":6,"type":"Space","period":750,"jitter":117,"n":500,"wins":377,"loss":123,"timeout":0,"pre":155,"everEvaded":0,"kickTouch":0,"kickMiss":0,"kickJ":0,"afterGuard":222,"guarding":288}
+{"map":0,"level":2,"weapon":6,"type":"Space","period":1000,"jitter":167,"n":500,"wins":286,"loss":214,"timeout":0,"pre":189,"everEvaded":5,"kickTouch":0,"kickMiss":0,"kickJ":0,"afterGuard":97,"guarding":288}

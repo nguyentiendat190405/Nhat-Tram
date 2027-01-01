@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Nhất Trảm (Đấu máy)</title><link rel="icon" href="data:,">
+<script type="module" src="arena-entry.mjs"></script>
+<link rel="preload" href="yen-v33.glb" as="fetch" crossorigin>
+<link rel="preload" href="wardrobe.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="rig.mjs">
+<link rel="modulepreload" href="actors.mjs">
+<link rel="stylesheet" href="pvc.css"><link rel="stylesheet" href="typography.css"><link rel="stylesheet" href="combat-ink.css"><link rel="stylesheet" href="combat-hud-v33.css"></head>
+<body>
+<img id="vista" alt="" fetchpriority="high"><canvas id="arenaSet" hidden aria-hidden="true"></canvas><canvas id="rig"></canvas><canvas id="ground"></canvas><canvas id="fx"></canvas><div id="shade"></div>
+<header>
+<a href="./" aria-label="Trang chính" title="Trang chính"><svg viewBox="0 0 24 24"><path d="M20 12H4M12 4l-8 8 8 8"/></svg></a>
+<button id="help" aria-label="Thông tin game"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></svg><span>Thông tin game</span></button>
+<i></i><button id="lens" aria-label="Đổi góc nhìn (B)" title="Đổi góc nhìn (B)"><svg viewBox="0 0 24 24"><path d="M2 6h13v12H2zM15 10l7-4v12l-7-4z"/><path id="lensMark" d="M5 15h2"/></svg></button><button id="lock" aria-label="Khóa mục tiêu" title="Khóa mục tiêu (C)" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.7"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></button><button id="sound" aria-label="Âm thanh"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path id="wave" d="M16 8q4 4 0 8M19 4q8 8 0 16"/></svg></button>
+<button id="pause" aria-label="Tạm dừng" hidden><svg viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 4v16M16 4v16"/></svg></button>
+</header>
+<div id="names" hidden><div class="seat"><b id="player"></b><div class="ki" id="ki0" role="progressbar" aria-label="Kiếm Ý người 1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="kiFill0"></i><small id="kiLabel0">Kiếm Ý 0%</small></div><div class="poise" role="progressbar" id="poise0" aria-label="Thế thủ người 1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="poiseFill0"></i></div></div><img src="title-ink.webp" alt="Nhất Trảm"><div class="seat"><b id="foe"></b><div class="ki" id="ki1" role="progressbar" aria-label="Kiếm Ý người 2" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="kiFill1"></i><small id="kiLabel1">Kiếm Ý 0%</small></div><div class="poise" role="progressbar" id="poise1" aria-label="Thế thủ người 2" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="poiseFill1"></i></div></div></div>
+<div id="combatCue" hidden aria-live="polite"></div>
+<div id="practice" hidden><button id="prev" aria-label="Kiếm trước">‹</button><span class="artKeys" role="group" aria-label="Chọn chiêu"><button id="artF" aria-pressed="false">F</button><button id="artG" aria-pressed="false">G</button><button id="artR" aria-pressed="true">R</button></span><button id="cast">Thi triển</button><button id="next" aria-label="Kiếm sau">›</button><button id="clash">Đối chiêu</button><button id="break">Đá phá</button><button id="defend">Tập đỡ</button><button id="distance" aria-label="Đổi cự ly tập">8,8 m</button><button id="realCooldown" aria-pressed="false">Hồi thật: Tắt</button><button id="speed">1×</button><a id="battle" href="dau-may.html">Đấu máy</a></div>
+<div id="hud" hidden>
+<div id="stick"><div id="knob"></div></div><div id="pad"><button data-key="w">W</button><button data-key="a">A</button><button data-key="s">S</button><button data-key="d">D</button></div>
+<button id="dash" data-key="dash"><kbd>Space</kbd><span>Lao chém</span></button><div id="moves"><button data-key="q"><kbd>Q</kbd>Né</button><button data-key="e"><kbd>E</kbd>Xoay đá</button><button data-key="r"><kbd>R</kbd><span id="skill"></span></button><button data-key="f"><kbd>F</kbd><span id="signature"></span></button><button data-key="g"><kbd>G</kbd><span id="dragon"></span></button></div>
+<div id="mouse"><button data-key="guard">Đỡ</button><button data-key="cut">Chém</button></div>
+</div>
+<div id="duoLegend" hidden aria-label="Kỹ năng hai người">
+<div class="duo-legend-seat" data-seat="0"><small>Người 1</small><span><kbd>J</kbd>Chém</span><span><kbd>K</kbd>Đỡ</span><span data-tech="q"><kbd>Q</kbd>Né</span><span data-tech="e"><kbd>E</kbd>Đá</span><span data-tech="f"><kbd>F</kbd>Kiếm thức</span><span data-tech="g"><kbd>G</kbd>Kiếm khí</span><span data-tech="r"><kbd>L</kbd>Tụ lực</span></div>
+<div class="duo-legend-seat" data-seat="1"><small>Người 2</small><span><kbd>U</kbd>Chém</span><span><kbd>I</kbd>Đỡ</span><span data-tech="q"><kbd>P</kbd>Né</span><span data-tech="e"><kbd>[</kbd>Đá</span><span data-tech="f"><kbd>N</kbd>Kiếm thức</span><span data-tech="g"><kbd>M</kbd>Kiếm khí</span><span data-tech="r"><kbd>O</kbd>Tụ lực</span></div>
+</div>
+<div id="pad2" hidden><div id="stick2"><div id="knob2"></div></div><button data-key="dash2">Lao</button><button data-key="guard2">Đỡ</button><button data-key="cut2">Chém</button><button data-key="q2">Né</button><button data-key="e2">Đá</button><button data-key="r2">Chiêu</button><button data-key="f2">Kiếm</button><button data-key="g2">Rồng</button></div>
+<div id="press" hidden><button data-key="cut">Tì kiếm</button><div><i></i></div></div>
+<section id="panel">
+<h1 id="title" hidden></h1><p id="resultDetail" hidden></p>
+<a id="try" href="?thu=7" hidden>Thử kiếm</a>
+<a id="continue" hidden>Ải tiếp</a><button id="go" disabled>Đang tải</button>
+<div id="levels" hidden><button>Dễ</button><button>Vừa</button><button>Khó</button></div>
+</section>
+<dialog id="guide"><div><h2 id="guideTitle">Đấu máy</h2><button id="close" aria-label="Đóng">✕</button></div>
+<p id="rule">Áo <strong id="tone"></strong> là bạn. Một nhát kiếm trúng người kết thúc trận.</p>
+<dl id="manual">
+<dt>W A S D</dt><dd>W tiến, S lùi, A và D chạy ngang. Giữ Shift để chạy nhanh. Trên cảm ứng, kéo cần trái đến mép để chạy.</dd><dt>Camera</dt><dd>Nhấn B hoặc chạm biểu tượng máy quay để đổi giữa góc sau vai, góc rộng và góc từ trên cao. Nhấn C hoặc nút tâm ngắm để bật và tắt khóa. Kéo chuột giữa hoặc vuốt lên sân để nhìn quanh. Khi thả khóa, kéo chuột trái hoặc dùng phím mũi tên. Lăn chuột để đổi khoảng cách.</dd><dt>Ngắm chiêu</dt><dd>Giữ R rồi rê chuột hoặc nhấn A/D để ngắm. Giữ A/D trước R để tiếp tục chạy ngang. Trên cảm ứng, kéo ngang từ nút chiêu. Tụ đủ 100 Kiếm Ý (khoảng 2,2 giây từ 0), giữ tối thiểu 0,45 giây rồi thả để phóng. Thả sớm tự giữ phần Kiếm Ý đã tụ. Nhấn đỡ hoặc né để hủy. Đang tụ lực có thể bị phá; di chuyển chậm hơn. Né ngang khỏi đường kiếm khí để tránh đòn. Thanh nhỏ phía dưới Kiếm Ý là thế thủ; dưới 20% là nguy cấp, khi cạn bạn mất thế đỡ. Rời thế đỡ để hồi lại.</dd>
+<dt>Space</dt><dd>Lao chém theo hướng đối thủ khi ở xa; cự ly gần chuyển thành chém thường. Giữ đỡ để đẩy bật hoặc lộn ngang đúng lúc để né. Lao hụt sẽ mất lượt.</dd>
+<dt>Chuột trái</dt><dd>Chém. Nhấp chém theo từng nhịp vung kiếm, tối đa ba nhát. Khi địch đỡ, chờ tiếng chạm rồi nhấp tiếp. Sau nhát đầu, nhấn E để đá, Q để rút; giữ R để tụ lực khi đã hồi thế.</dd>
+<dt>Chuột phải</dt><dd>Giữ để đỡ. Rê ngang hoặc dọc để đổi thế kiếm. Gạt nhanh ngay trước khi chạm để hất kiếm. Khi dùng bàn phím, H đổi thế ngang/dọc; nhấn K hai lần đúng nhịp để hất.</dd>
+<dt>Tì kiếm</dt><dd>Khi hai lưỡi gặp nhau trong nhịp chém, giữ hay nhấp chuột trái để ép đối thủ. Chém ngay khi hất được kiếm.</dd>
+<dt>Q</dt><dd>Ngả né tại chỗ; giữ hướng và nhấn Q để lộn. Chỉ phần đầu đòn né tránh được lưỡi kiếm, hãy rời hẳn đường chiêu. Nhấp trái khi đang né để phản trảm lúc tiếp đất.</dd>
+<dt>E</dt><dd>Xoay đá phá thủ. Chờ đá thực sự trúng rồi nhấp trái để chém bồi; đá hụt cần hồi thế.</dd>
+<dt>R</dt><dd id="skillText"></dd>
+<dt>Thử kiếm</dt><dd>Dùng phím ← → hoặc nút mũi tên để đổi kiếm. Giữ R tụ lực hoặc nhấn Thi triển để tập với Kiếm Ý đầy; bấm nút tốc độ để xem chậm. Bật Hồi thật để luyện khoảng trống giữa chiêu; đổi chế độ sẽ đặt lại bài tập. Tập đỡ cho bạn đổi vai. Trận tập không tốn Linh Quả hay thay đổi bộ kiếm của bạn.</dd>
+<dt>Esc</dt><dd>Tạm dừng hoặc tiếp tục. Sau khi hiệp kết thúc, chọn Đấu lại hoặc nhấn Enter; Space không tự bắt đầu hiệp mới.</dd>
+</dl>
+</dialog>
+<script type="module" src="pvc.mjs"></script>
+</body></html>

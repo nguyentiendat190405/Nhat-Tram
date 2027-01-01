@@ -1,0 +1,117 @@
+/* Rare sword ceremony; only the modal owns these animations. All panels, game
+   mechanics and the selected roll outcome remain managed by the existing app. */
+.rr-tier-4 {--rr-main:#ffb15d;--rr-light:#fff1c5;--rr-deep:#583419;--rr-art:url(rare-banner-4.webp)}
+.rr-tier-5 {--rr-main:#c99fff;--rr-light:#f5eaff;--rr-deep:#31214f;--rr-art:url(rare-banner-5.webp)}
+.rr-tier-6 {--rr-main:#fe6434;--rr-light:#fff0b2;--rr-deep:#521812;--rr-art:url(rare-banner-6.webp)}
+.rr-tier-7 {--rr-main:#92fce8;--rr-light:#fff9d8;--rr-deep:#153440;--rr-art:url(rare-banner-7.webp)}
+#stage .ritual.rr-ritual {
+ position:absolute;inset:0;display:block;width:100%;height:100%;background:#050a0e;isolation:isolate;
+}
+.ritual.rr-ritual:after {display:none}
+.rr-ritual > :not(button) {pointer-events:none}
+.rr-ritual .rr-art {
+ position:absolute;inset:-4%;background:var(--rr-art) center/cover no-repeat;
+ animation:rr-exposure var(--rr-ms) both cubic-bezier(.16,.72,.22,1);
+}
+@keyframes rr-exposure {0%{opacity:.16;transform:scale(1.13) translateY(1%)}22%{opacity:.7}58%{opacity:.88}100%{opacity:.88;transform:scale(1)}}
+.rr-ritual .rr-vignette {position:absolute;inset:0;background:radial-gradient(ellipse at 50% 43%,transparent 12%,#03070b66 55%,#020407d9 100%),linear-gradient(0deg,#04070ad6,transparent 33%,transparent 80%,#05080bc9);z-index:1}
+.rr-frame {position:absolute;inset:max(11px,2.3vh) max(12px,2.5vw);z-index:8;opacity:.55; background:
+ linear-gradient(var(--rr-light),var(--rr-light)) 0 0 / 28px 1px no-repeat,linear-gradient(var(--rr-light),var(--rr-light)) 0 0 / 1px 28px no-repeat,
+ linear-gradient(var(--rr-light),var(--rr-light)) 100% 0 / 28px 1px no-repeat,linear-gradient(var(--rr-light),var(--rr-light)) 100% 0 / 1px 28px no-repeat,
+ linear-gradient(var(--rr-light),var(--rr-light)) 0 100% / 28px 1px no-repeat,linear-gradient(var(--rr-light),var(--rr-light)) 0 100% / 1px 28px no-repeat,
+ linear-gradient(var(--rr-light),var(--rr-light)) 100% 100% / 28px 1px no-repeat,linear-gradient(var(--rr-light),var(--rr-light)) 100% 100% / 1px 28px no-repeat;}
+.rr-filigree {position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible;animation:rr-filigree var(--rr-ms) linear both}
+@keyframes rr-filigree {0%{opacity:0;transform:scale(.86)}18%{opacity:.42}40%{opacity:.88;transform:scale(1)}66%{opacity:.58}100%{opacity:.42;transform:scale(1.025)}}
+.rr-phoenix {transform-origin:50% 48%;animation:rr-phoenix var(--rr-ms) both}
+@keyframes rr-phoenix {0%{transform:translateY(16%) scale(.82)}35%{transform:translateY(0) scale(1.03)}73%,100%{transform:translateY(-2%) scale(1)}}
+.rr-moon {transform-origin:50% 45%;animation:rr-moon var(--rr-ms) both}
+@keyframes rr-moon {0%{transform:rotate(-25deg) scale(.73)}52%{transform:rotate(5deg) scale(1.02)}100%{transform:rotate(8deg) scale(1)}}
+.rr-magma {transform-origin:50% 64%;animation:rr-magma var(--rr-ms) both}
+@keyframes rr-magma {0%{transform:translateY(6%) scale(.93)}35%{transform:none}50%{transform:translate(-.25%,.22%)}54%{transform:translate(.18%,-.12%)}58%,100%{transform:none}}
+.rr-crack {animation:rr-crack var(--rr-ms) both}
+@keyframes rr-crack {0%,30%{opacity:0}45%,54%{opacity:1}100%{opacity:.45}}
+.rr-dragon {transform-origin:50% 50%;animation:rr-dragon var(--rr-ms) both}
+@keyframes rr-dragon {0%{transform:translateX(12%) rotate(12deg) scale(.84)}35%{transform:translateX(-2%) rotate(-2deg) scale(1.04)}61%,100%{transform:translateX(1%) rotate(0) scale(1)}}
+.rr-serpent {stroke-dasharray:100;animation:rr-serpent var(--rr-ms) both}
+@keyframes rr-serpent {0%{stroke-dashoffset:100}46%,100%{stroke-dashoffset:0}}
+.rr-wave {position:absolute;z-index:1;left:50%;top:43%;width:min(78vw,75vh);aspect-ratio:1;border:1px solid var(--rr-light);box-shadow:inset 0 0 10px color-mix(in srgb,var(--rr-main) 55%,transparent);border-radius:50%;transform:translate(-50%,-50%) scale(.2);opacity:0;animation:rr-wave var(--rr-ms) both}
+.rr-wave-b {animation-delay:calc(var(--rr-ms) * .15);border-color:var(--rr-main)}
+.rr-tier-4 .rr-wave {border-radius:48% 48% 46% 46%;aspect-ratio:1.22}
+.rr-tier-6 .rr-wave {aspect-ratio:2.8;top:63%}
+.rr-tier-7 .rr-wave {aspect-ratio:1.5;box-shadow:0 0 26px #9affdc45}
+@keyframes rr-wave {0%,23%{opacity:0;transform:translate(-50%,-50%) scale(.35)}31%{opacity:.6}68%,100%{opacity:0;transform:translate(-50%,-50%) scale(2.1)}}
+.rr-sword {position:absolute;top:43%;left:50%;width:min(77vw,115vh);aspect-ratio:210/77;z-index:4;animation:rr-sword var(--rr-ms) both cubic-bezier(.12,.66,.19,.99);transform:translate(-50%,-50%) rotate(-13deg)}
+.rr-ritual .rr-sword .paired {width:100%;height:100%;transform:none;animation:none;filter:drop-shadow(0 0 5px var(--rr-main)) drop-shadow(0 12px 9px #030609bd)}
+.rr-ritual .rr-sword .paired:after {animation:rr-sheen var(--rr-ms) both}
+.rr-ritual .rr-sword .flecks {display:none}
+@keyframes rr-sheen {0%,37%{background-position:150% 0}67%,100%{background-position:-25% 0}}
+@keyframes rr-sword {0%,20%{opacity:0;transform:translate(-47%,-42%) rotate(-30deg) scale(.78)}31%{opacity:.31}47%{opacity:1;transform:translate(-50%,-50%) rotate(-15deg) scale(1.035)}100%{opacity:1;transform:translate(-50%,-50%) rotate(-13deg) scale(1)}}
+.rr-slash {position:absolute;left:-10%;right:-10%;top:44%;height:2px;z-index:5;background:linear-gradient(90deg,transparent 0%,var(--rr-light) 45%,var(--rr-light) 55%,transparent);box-shadow:0 0 16px 4px var(--rr-main);opacity:0;transform:rotate(-13deg) scaleX(0);animation:rr-slash var(--rr-ms) both}
+@keyframes rr-slash {0%,40%{opacity:0;transform:rotate(-13deg) scaleX(0)}43%{opacity:.86;transform:rotate(-13deg) scaleX(.46)}49%{opacity:.65;transform:rotate(-13deg) scaleX(1)}56%,100%{opacity:0;transform:rotate(-13deg) scaleX(1.1)}}
+.rr-burst {position:absolute;inset:0;z-index:5;background:radial-gradient(ellipse at 50% 43%,#f9fff8 0%,var(--rr-main) 10%,transparent 46%);opacity:0;animation:rr-burst var(--rr-ms) both}
+@keyframes rr-burst {0%,36%{opacity:0}44%{opacity:.13}54%,100%{opacity:0}}
+.rr-tier-7 .rr-burst {background:radial-gradient(ellipse at 50% 43%,#fff 0%,#bffbe7 8%,#78e7d5 17%,transparent 53%);}
+.rr-motes {position:absolute;inset:0;overflow:hidden;z-index:3;animation:rr-mote-field var(--rr-ms) both}
+@keyframes rr-mote-field {0%{opacity:0}30%{opacity:.5}51%{opacity:1}100%{opacity:.55}}
+.rr-motes i {position:absolute;left:var(--x);top:var(--y);width:var(--sz);height:var(--sz);background:var(--rr-light);border-radius:50%;box-shadow:0 0 5px var(--rr-main);opacity:0;animation:rr-mote var(--life) var(--delay) infinite linear}
+.rr-tier-5 .rr-motes i {border-radius:0;transform:rotate(45deg)}
+.rr-tier-6 .rr-motes i {height:calc(var(--sz) * 2.3);border-radius:80% 10%;background:#ffc089}
+.rr-tier-7 .rr-motes i:nth-child(5n) {width:calc(var(--sz) * 1.8);height:1px;background:#fff;box-shadow:0 0 8px 2px #c5ffe1}
+@keyframes rr-mote {0%{opacity:0;transform:translate3d(0,0,0)}18%{opacity:var(--a)}70%{opacity:calc(var(--a) * .8)}100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0)}}
+.rr-heading {position:absolute;bottom:max(8%,46px);left:0;width:100%;z-index:6;text-align:center;animation:rr-title var(--rr-ms) both;color:#fff1df;text-shadow:0 2px 6px #020407,0 4px 24px #020407}
+.rr-heading .rr-grade {display:inline-block;font:700 clamp(22px,3vw,42px)/1 Georgia,serif;letter-spacing:.13em;color:var(--rr-light);border-top:1px solid var(--rr-main);border-bottom:1px solid var(--rr-main);padding:.25em .6em .18em}
+.rr-tier-7 .rr-grade {font-size:clamp(29px,4vw,57px);color:#fcf0bd;text-shadow:0 0 16px #8dffe677,0 3px 8px #03040a}
+.rr-heading h2 {margin:.13em 0 .02em;font:700 clamp(32px,7vh,78px)/1.1 'Bút',Georgia,serif;letter-spacing:0; color:#fff8e6}
+.rr-heading .rr-technique {font:600 clamp(17px,2.1vw,28px)/1.3 'Bút',Georgia,serif;color:var(--rr-light);text-shadow:0 2px 8px #020407}
+@keyframes rr-title {0%,48%{opacity:0;transform:translateY(12px)}61%,100%{opacity:1;transform:none}}
+#stage .rr-ritual > button[data-act=skip] {position:absolute;top:max(3vh,17px);right:max(4vw,20px);z-index:10;color:#fff2d8;background:#090d16da;border:1px solid #ebd9b07d;border-radius:3px;padding:.72em 1.3em;min-height:42px;font:700 clamp(14px,1.25vw,19px)/1.2 'Bút',serif;cursor:pointer;box-shadow:0 2px 10px #03060966;}
+#stage .rr-ritual > button[data-act=skip]:hover {border-color:var(--rr-light);background:#202c2b}
+#stage .rr-ritual > button[data-act=skip]:focus-visible {outline:2px solid white;outline-offset:3px}
+/* Continue the same world behind the actual result, no harsh cut to a different theme. */
+#stage .unseal.rr-unseal {background:radial-gradient(ellipse at center,#07101530,#03060cba 82%),linear-gradient(0deg,#05080de0,transparent 46%,#03070ba8),var(--rr-art) center/cover no-repeat;backdrop-filter:none;color:#fdf6de}
+#stage .unseal.rr-unseal .solo {position:relative;width:min(94vw,880px);padding:clamp(10px,2vh,24px);text-shadow:0 2px 7px #05080d}
+#stage .unseal.rr-unseal .paired {filter:drop-shadow(0 4px 7px #000c) drop-shadow(0 0 10px color-mix(in srgb,var(--rr-main) 65%,transparent));width:min(86vw,110vh,790px);margin:clamp(10px,4vh,40px) auto}
+#stage .unseal.rr-unseal .metalmark:not(.highest){color:var(--rr-light)}
+#stage .unseal.rr-unseal .solo .sub {color:#f9f1da}
+#stage .unseal.rr-unseal .solo h2 {color:#fff8e6}
+@media(orientation:portrait){
+ .rr-ritual .rr-art {inset:0;background-position:center}
+ .rr-filigree {width:138%;left:-19%;height:72%;top:10%}
+ .rr-sword {width:90vw;top:46%}
+ .rr-heading {bottom:12%}
+ .rr-heading h2 {font-size:clamp(33px,8.5vw,65px)}
+ .rr-heading .rr-technique {font-size:clamp(17px,4.5vw,23px)}
+ #stage .unseal.rr-unseal .paired {width:89vw;margin:5vh auto}
+}
+@media(max-height:460px) and (orientation:landscape){
+ .rr-heading {bottom:5%}
+ .rr-heading .rr-grade {font-size:19px}.rr-tier-7 .rr-heading .rr-grade{font-size:25px}
+ .rr-heading h2 {font-size:30px}.rr-heading .rr-technique {font-size:15px}
+ .rr-sword {top:40%;width:min(72vw,122vh)}
+ #stage .unseal.rr-unseal .paired {width:min(65vw,92vh);margin:1vh auto}
+ #stage .unseal.rr-unseal .solo {padding:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ #stage .rr-ritual *,#stage .rr-unseal *,#stage .rr-unseal{animation:none!important}
+ .rr-ritual .rr-art{opacity:.82;transform:none}
+ .rr-ritual .rr-filigree {opacity:.56;transform:none}
+ .rr-ritual .rr-sword {opacity:1;transform:translate(-50%,-50%) rotate(-13deg)}
+ .rr-ritual .rr-heading{opacity:1}
+ .rr-wave,.rr-slash,.rr-burst,.rr-motes {display:none}
+ .rr-serpent{stroke-dashoffset:0}
+}
+.rr-dragon-texture {animation:rr-dragon-texture var(--rr-ms) both}
+@keyframes rr-dragon-texture {0%,30%{opacity:0}46%,100%{opacity:1}}
+.rr-tier-7 .rr-filigree {animation-name:rr-filigree-dragon}
+@keyframes rr-filigree-dragon {0%{opacity:0;transform:scale(.86)}21%{opacity:.27}40%{opacity:.57;transform:scale(1)}68%,100%{opacity:.34;transform:scale(1.025)}}
+/* Landscape artwork reserves the right-hand theatre for the actual blade.
+   Keep the left phoenix/temple/dragon legible rather than masking it with UI. */
+@media(min-aspect-ratio:6/5) and (min-width:680px) {
+ .rr-ritual .rr-sword {left:63%;width:min(66vw,110vh)}
+ .rr-ritual .rr-heading {left:30%;width:66%}
+ .rr-ritual .rr-filigree {left:17%;width:83%}
+ .rr-ritual .rr-wave {left:63%}
+ .rr-ritual .rr-burst {background-position:70% 43%}
+ #stage .unseal.rr-unseal .solo {margin-left:27%;width:min(68vw,880px)}
+ #stage .unseal.rr-unseal .paired {width:min(66vw,108vh,790px)}
+}

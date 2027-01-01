@@ -1,0 +1,44 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Nhất Trảm (Giao đấu)</title><link rel="icon" href="data:,">
+<link rel="preload" href="yen-v33.glb" as="fetch" crossorigin>
+<style>
+
+*{box-sizing:border-box}body{margin:0;background:#122b2b;color:#fff7de;height:100dvh;overflow:hidden;font:700 clamp(15px,1.38vw,21px) 'Bút',serif}
+#vista,#cloud,canvas,main{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#vista{background:url(print-bamboo-hd.webp) center 74%/cover;transform-origin:50% 78%;filter:saturate(.88) contrast(1.08)}
+#cloud{background:linear-gradient(#06131ddb 0%,#06192150 14%,transparent 27%,transparent 70%,#051922b3 86%,#020d17ed 100%),radial-gradient(ellipse at center,transparent 40%,#00192673 95%);pointer-events:none}
+canvas{touch-action:manipulation}
+a,button{color:inherit;text-decoration:none;background:none;border:0;cursor:pointer;font:inherit;white-space:nowrap;padding:.55em .7em;text-shadow:0 1px 5px #03131e;transition:color .16s}
+button:focus-visible,a:focus-visible{outline:2px solid #ffe598}button:hover,a:hover,button.on{color:#ffdc91}
+header,footer{position:absolute;display:flex;align-items:center;justify-content:space-between;left:4vw;right:4vw}header{top:1.5vh;pointer-events:none}header>*{pointer-events:auto}
+#brand{padding:0;width:clamp(84px,18vh,200px);height:clamp(56px,11vh,130px);position:absolute;left:50%;top:0;transform:translateX(-50%);background:url(title-ink.webp) no-repeat center/contain;filter:drop-shadow(0 2px 2px #17222388)}
+header button{position:relative;min-width:8.4em;isolation:isolate;display:flex;align-items:center;gap:.62em;justify-content:center}
+header button:before{content:'';position:absolute;inset:7% -6%;z-index:-1;background:linear-gradient(99deg,var(--ink),#081621a6 87%,transparent);clip-path:polygon(0 18%,14% 16%,5% 11%,39% 5%,90% 1%,81% 10%,100% 8%,94% 43%,100% 42%,91% 90%,54% 94%,39% 100%,24% 93%,1% 96%,6% 82%,0 81%,4% 47%)}
+#blue:before{transform:scaleX(-1)}
+header button:after{content:'';width:.49em;height:.49em;transform:rotate(45deg);background:var(--sash);box-shadow:0 0 0 1px #ffffffaa}
+#blue:after{order:-1}
+footer{bottom:max(2vh,env(safe-area-inset-bottom));flex-direction:column;gap:.4em}
+#select,#panel{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;width:100%}
+#select{gap:.18em}#select button{position:relative}#select button.on:after{position:absolute;content:'';height:3px;bottom:5%;left:8%;right:8%;background:#ffc663;clip-path:polygon(0 43%,78% 0,100% 30%,62% 80%,21% 100%)}
+#panel{width:min(100%,920px);font-size:max(.84em,14px);gap:.37em;flex-wrap:nowrap}#panel button,#panel a{display:grid;place-items:center;height:2.55em;padding:0 .56em}
+svg{width:1.32em;height:1.32em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#time{min-width:48px;width:0;flex:1;background:linear-gradient(90deg,#ffd383 var(--at,0%),#e2e6dd63 var(--at,0%)) center/100% 3px no-repeat;cursor:pointer;appearance:none;height:2.2em}#time::-webkit-slider-thumb{background:#ffde99;width:11px;height:11px;appearance:none;transform:rotate(45deg)}
+#speed{min-width:3.75em}#wait{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);text-align:center;text-shadow:0 3px 9px #000;font-size:1.3em;background:#031e25c9;padding:12px 24px}
+@media(max-width:740px){#select{font-size:14px;gap:0}#select button{padding:.6em .49em}#panel{gap:0}header button{min-width:7em}#panel a,#panel button{padding:0 .36em}}
+@media(max-aspect-ratio:1/1){#vista{background-size:auto 85%;background-position:center 0%;background-repeat:no-repeat}#cloud{background:linear-gradient(#01141cd4,transparent 23%,transparent 57%,#04151dbb 71%,#04131d 86%)}footer{bottom:4vh;gap:1em}header{top:4vh}#brand{width:23vw;height:12vw}#select button{width:33.3%}}
+@media(max-height:520px){header{top:1vh}footer{gap:0;bottom:1vh}#select button{padding:.3em .56em}#panel a,#panel button{height:2em}body{font-size:14px}}
+main{position:fixed;overflow:clip}html,body{overflow:clip}#brand{pointer-events:auto}@media(max-width:390px){#select button{font-size:13px}header button{min-width:6.5em;font-size:14px}}#select{font-size:clamp(14px,1.24vw,20px)}
+#select button{padding:.52em .6em}
+@media (min-aspect-ratio:1/1) and (max-width:1000px){#select{flex-wrap:nowrap;justify-content:start;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,black 96%,transparent)}#select button{font-size:14px;padding:.44em .48em}#select button:last-child{margin-right:1.7em}}
+@media (max-aspect-ratio:1/1){#select{gap:0}#select button{font-size:clamp(12px,3.44vw,18px);padding:.7em .03em}footer{bottom:2vh;gap:.52em}}
+</style><link rel="stylesheet" href="typography.css"><link rel="stylesheet" href="combat-ink.css"><main>
+<div id="vista"></div><canvas id="stage"></canvas><canvas style="pointer-events:none" id="wind"></canvas><div id="cloud"></div>
+<header><button id="red" aria-label="Đổi màu áo bên trái">Chu Sa</button><a id="brand" href="./" aria-label="Nhất Trảm"></a><button id="blue" aria-label="Đổi màu áo bên phải">Lam Hải</button></header>
+<div id="wait">Giao đấu</div>
+<footer><div id="select"></div>
+<div id="panel"><a href="./" aria-label="Trang chính" title="Trang chính"><svg viewBox="0 0 24 24"><path d="M2 11 12 3 22 11 M5 9V21H10V14H14V21H19V9"/></svg></a>
+<button id="play" aria-label="Tạm dừng"></button>
+<input type="range" id="time" aria-label="Tua giao đấu" min="0" max="14000" value="0">
+<button id="speed">1×</button><button id="angle">Cận cảnh</button>
+<button id="sound" aria-label="Âm thanh"></button>
+<button id="full" aria-label="Toàn màn hình"><svg viewBox="0 0 24 24"><path d="M9 4H4V9M15 4H20V9M9 20H4V15M15 20H20V15"/></svg></button></div></footer></main>
+<script type="module" src="duel.js"></script></html>

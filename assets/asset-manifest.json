@@ -1,0 +1,16 @@
+{
+  "scope": "Title artwork changed for V36. Paths relative to repository root.",
+  "assets": [
+    {
+      "id": "title-ink",
+      "path": "dist/title-ink.webp",
+      "kind": "texture",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "b6959793d08cc0bf1a161a97da5ff78ae597787703ecbeece4212d1f62a6148b",
+      "source": "Nhất Trảm game title, ivory and gold treatment generated from the user's logo for this project and encoded to WebP with transparency.",
+      "license": "User-supplied project artwork with authorized AI edits for Nhất Trảm",
+      "status": "runtime"
+    }
+  ]
+}

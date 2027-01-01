@@ -1,0 +1,12 @@
+// Shared dependencies for the independently controlled Yến fighters.
+export { Scene, PerspectiveCamera, AnimationMixer, LoopOnce, Color, Vector3, WebGLRenderer, HemisphereLight, DirectionalLight } from 'three'
+export { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+export { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
+export { default as frames } from './frames.json'
+export { default as paths } from './paths.json'
+export { clothes } from './wardrobe.json'
+export {createField} from './field.js'
+export {inlay} from './field.js'
+export {Mesh, BufferGeometry,Float32BufferAttribute,ShaderMaterial,Group,DoubleSide,Vector2} from 'three'
+export {InstancedMesh,MeshBasicMaterial,CatmullRomCurve3,Euler,Matrix4,Quaternion,DynamicDrawUsage,DataTexture,TextureLoader,MeshStandardMaterial,SRGBColorSpace,LinearFilter,Uint16BufferAttribute} from 'three'
+export {BufferAttribute,LineBasicMaterial,LineSegments,OctahedronGeometry,PlaneGeometry,PointLight} from 'three'

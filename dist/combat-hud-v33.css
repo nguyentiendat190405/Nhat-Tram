@@ -1,0 +1,129 @@
+/* Combat-only HUD. Readable through effects without occluding either fighter. */
+#names{top:max(1.3%,env(safe-area-inset-top));align-items:flex-start;gap:clamp(.5rem,1.7vw,1.5rem)}
+#names img{width:clamp(82px,8.6vw,132px);height:clamp(52px,8.5vh,88px)}
+#names .seat{width:clamp(138px,17.5vw,250px);gap:.30rem;padding-top:.45rem}
+#names .seat b{font-size:clamp(14px,1.4vw,21px);letter-spacing:.016em;font-weight:600;text-align:right;min-width:0}
+#names .seat:last-child b{text-align:left}
+#names .seat b:after{height:1px;opacity:.5}
+#names .ki{height:1.18rem;font:500 12px/1.18rem 'Chữ',Inter,sans-serif;border:1px solid #ded4bf65;background:#0c1116d8;border-radius:0}
+#names .ki i{background:linear-gradient(90deg,#967546,#e7c38b)}
+#names .ki small{font-size:12px;line-height:1.14rem;text-shadow:0 1px 2px #070908,0 0 2px #070908}
+#names .ki i:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 19%,#090e1647 19% 20%)}
+#names .ki.full{border-color:#efd49b}
+#names .poise{height:3px;background:#0b0f1780;position:relative;overflow:hidden}
+#names .poise i{position:absolute;left:0;top:0;height:100%;width:100%;background:#d4d8d9ad}
+#names .seat:first-child .poise i{left:auto;right:0}
+#names .poise.low i{background:#dc9672}
+#combatCue{position:fixed;top:13%;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;font:700 clamp(15px,1.65vw,24px)/1.15 'Bút',serif;letter-spacing:.035em;color:#fff1c6;text-shadow:0 2px 2px #080f12,0 0 12px #080f12;opacity:var(--cue-alpha,1);z-index:3}
+#duoLegend{position:fixed;bottom:max(2%,env(safe-area-inset-bottom));left:3vw;right:3vw;display:flex;gap:2vw;justify-content:space-between;pointer-events:none;font:500 clamp(11px,.96vw,15px)/1.12 'Chữ',sans-serif;color:#fff0de;text-shadow:0 1px 3px #000;z-index:3}
+.duo-legend-seat{display:flex;gap:clamp(.3rem,.7vw,.8rem);align-items:center;flex-wrap:wrap;max-width:48%;justify-content:flex-start}
+.duo-legend-seat:last-child{justify-content:flex-end}
+.duo-legend-seat small{width:100%;color:#e0c9ad;letter-spacing:.04em;font-size:.9em}
+.duo-legend-seat:last-child small{text-align:right}
+.duo-legend-seat span{display:inline-flex;gap:.32em;align-items:center;border-bottom:1px solid #d2b99655;padding-bottom:.3rem}
+.duo-legend-seat kbd{height:1.55em;min-width:1.45em;font-size:.85em;font-weight:500;border-color:#dbc8b375;box-shadow:none}
+.duo-legend-seat .cool{opacity:.39}
+.duo-legend-seat .ready{color:#ffe3a1;border-color:#e9cea0}
+@media (pointer:coarse){#duoLegend{display:none}}
+@media (max-width:700px){#names{top:8%;gap:.4rem}#names img{display:none}#names .seat{width:min(43vw,196px);padding-top:0}#names .seat b{font-size:14px}#names .ki{height:1.05rem}#names .ki small{font-size:11px;line-height:1.05rem}#combatCue{top:18%}#duoLegend{font-size:10px;gap:.4rem}}
+@media (max-width:570px){#duoLegend{display:none}#combatCue{top:19%}}
+@media(max-height:500px){#names .seat{padding-top:0;gap:.14rem}#names .seat b{padding:0}#names .ki{height:1rem}#names .ki small{line-height:.95rem;font-size:10px}#combatCue{top:18%;font-size:15px}}
+
+/* V35. Keep the duel on top of the reading order, not the title stamp. */
+#names img{width:clamp(52px,5.4vw,82px);height:clamp(26px,4.6vh,43px);align-self:center}
+#names .seat b{overflow:hidden;text-overflow:ellipsis}
+#names .poise{height:4px;background:#192127ef}
+#names .poise i{background:#bec9c9}
+#names .poise.low i{background:#e4ad79}
+#names .poise.critical{outline:1px dotted #eeac86;outline-offset:1px}
+#names .poise.critical i{background:#ffb087}
+body.practice #names .poise{height:15px;line-height:14px;background:#18212af2;outline-offset:0}
+body.practice #names .poise i{opacity:.32}
+body.practice #names .poise:after{content:'Thế thủ ' attr(aria-valuenow) '%';position:absolute;inset:0;text-align:center;font:500 10px/15px 'Chữ',Inter,sans-serif;font-variant-numeric:tabular-nums;color:#fff4e9;text-shadow:0 1px 1px #111}
+body.practice #names .poise.critical:after{content:'Sắp vỡ · ' attr(aria-valuenow) '%';color:#ffe0c0}
+#combatCue{max-width:92vw;text-align:center;white-space:normal;text-wrap:balance}
+#resultDetail{max-width:min(90vw,37rem);margin:.15rem auto .88rem;white-space:normal;text-wrap:balance;color:#fff1d3;text-shadow:0 1px 3px #100e13,0 1px 7px #100e13;font:500 clamp(13px,1.15vw,17px)/1.4 'Chữ',Inter,sans-serif}
+#resultDetail:empty{display:none}
+#hud .cool,#pad2 button.cool,.duo #pad2 button.cool,.duo-legend-seat .cool{opacity:1;color:#efdfc5;text-shadow:0 1px 2px #15191e}
+#dash.cool,#moves button.cool,.duo-legend-seat .cool,#pad2 button.cool{position:relative}
+#dash.cool:before,#moves button.cool:before,.duo-legend-seat .cool:before,#pad2 button.cool:before{content:attr(data-cd);position:absolute;left:50%;bottom:100%;transform:translateX(-50%);padding:1px 3px;background:#252a30f2;border:1px solid #b1a28c;color:#fff4d9;font:600 10px/1.1 'Chữ',Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-shadow:none;pointer-events:none;white-space:nowrap}
+.duo-legend-seat .cool:before{bottom:calc(100% + 1px)}
+#moves button.cool:after{height:2px;background:#f1cf8e}
+#dash.cool kbd,#moves button.cool kbd,.duo-legend-seat .cool kbd{background:#292e35;border-style:dashed;color:#e5ddce}
+#hud button:focus-visible,#practice button:focus-visible,#lock:focus-visible,#lens:focus-visible{outline:2px solid #fff0b9;outline-offset:2px}
+body.practice #practice{max-width:96vw;gap:clamp(.32rem,.92vw,.85rem);padding:.25rem clamp(.5rem,1.4vw,1.1rem);font:500 clamp(12px,1.08vw,16px)/1.24 'Chữ',Inter,sans-serif}
+#practice button,#practice a{min-height:32px;display:inline-flex;align-items:center;justify-content:center}
+#practice button[aria-pressed=true]{color:#ffe3a1;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){
+ #names{top:max(43px,calc(env(safe-area-inset-top) + 42px))}
+ #names img{display:none}
+ #names .seat b{line-height:1.1;padding:.14rem 0}
+ #combatCue{top:max(99px,calc(env(safe-area-inset-top) + 98px));font-size:15px}
+ body.practice #practice{top:auto;bottom:max(21%,133px);width:max-content;max-width:95vw;justify-content:center;flex-wrap:wrap;row-gap:0;column-gap:.46rem;padding:.2rem .55rem;background:#1b191df0;border-block:1px solid #b49c774f}
+ body.practice #combatCue{top:max(112px,calc(env(safe-area-inset-top) + 111px))}
+ #practice button,#practice a{min-height:33px}
+ .duo .duo-legend-seat{max-width:47%}
+}
+@media(pointer:coarse) and (max-width:570px){
+ body.practice #practice{bottom:max(1.2%,env(safe-area-inset-bottom));gap:0 .4rem}
+ body.practice #hud{bottom:calc(max(1.2%,env(safe-area-inset-bottom)) + 80px)}
+ body.practice #hud #stick{width:clamp(62px,17vw,90px)}
+ body.practice #hud #dash{right:6%;bottom:0;transform:translateY(-3.05rem)}
+ body.practice #hud #mouse{align-self:end}
+ body.practice #hud #moves{bottom:calc(100% + .25rem)}
+ .duo #pad2 button.cool:before{bottom:auto;top:0;right:0;left:auto;transform:none;font-size:9px;padding:0 1px}
+}
+@media(max-height:530px) and (min-width:571px){
+ #names{top:max(3px,env(safe-area-inset-top));gap:.5rem}
+ #names .seat{width:min(17.5vw,170px)}
+ #names .seat b{line-height:1.05}
+ #combatCue{top:max(42px,12%)}
+ body.practice #combatCue{top:max(57px,16%)}
+ body.practice #practice{top:auto;bottom:max(17%,49px);width:max-content;flex-wrap:nowrap;gap:.45rem}
+ #practice button,#practice a{min-height:27px}
+}
+@media(max-height:480px) and (max-width:570px){
+ body.practice #practice{position:fixed;inset:auto 2vw max(1%,env(safe-area-inset-bottom));transform:none;width:auto}
+}
+/* Pale text drifted onto the pale gold fill as energy crossed the midpoint.
+   A narrow ink backing under the label keeps the bar ends and pips legible. */
+#names .ki small{position:absolute;inset:0 auto 0 50%;transform:translateX(-50%);width:max-content;max-width:100%;padding:0 .30em;overflow:hidden;text-overflow:ellipsis;background:#20242ade;color:#fff4df;text-shadow:none}
+@media(min-width:900px) and (min-height:531px){
+ body.practice #practice{font-size:clamp(14px,1.22vw,18px);column-gap:clamp(.5rem,.9vw,1.04rem)}
+ #practice button,#practice a{min-height:36px}
+}
+/* Short landscape phones have room across, not down. Avoid taking two
+   complete rows for the lab above another two rows of battle controls. */
+@media(pointer:coarse) and (orientation:landscape) and (max-width:700px) and (max-height:420px){
+ #names{top:max(3px,env(safe-area-inset-top));gap:.42rem}
+ #names .seat{width:clamp(84px,18vw,125px);gap:.16rem}
+ #names .seat b{font-size:12px;min-width:0}
+ #combatCue{top:45px;font-size:14px}
+ body.practice #combatCue{top:59px}
+ body.practice #practice{inset:auto 1vw max(1px,env(safe-area-inset-bottom));width:auto;max-width:none;transform:none;flex-wrap:nowrap;column-gap:.36rem;padding:.16rem .25rem;font-size:11.5px}
+ #practice button,#practice a{min-height:27px}
+ body.practice #hud{bottom:calc(35px + env(safe-area-inset-bottom));padding:0 2vw;flex-wrap:nowrap;align-items:end;gap:.25rem}
+ body.practice #hud #stick{width:46px}
+ body.practice #hud #dash{position:static;transform:none}
+ body.practice #hud #moves{position:static;width:auto;gap:.4rem;flex:1;justify-content:center}
+ body.practice #hud #mouse{gap:.32rem}
+}
+/* After the referee has a winner, the final cut owns the frame. */
+body.lastCut :is(#hud,#pad2,#press,#combatCue,#duoLegend,#practice,#names,header){
+  opacity:0!important;pointer-events:none!important;transition:opacity 85ms ease-out;
+}
+body.lastCut #hud button,body.lastCut #pad2 button{pointer-events:none!important}
+body.lastCut #shade:after{
+ content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse at center, transparent 36%,rgba(19,9,14,.17) 68%,rgba(9,4,12,.64));
+ animation:bladeIris .8s ease-out both;
+}
+@keyframes bladeIris{0%{opacity:.12}17%{opacity:1}100%{opacity:.43}}
+@media (prefers-reduced-motion:reduce){body.lastCut #shade:after{display:none}}
+
+#practice .artKeys{display:inline-flex;align-items:center;border:1px solid #ddaf715e;border-radius:4px;overflow:hidden}
+#practice .artKeys button{min-width:2em;color:#e6d9c8;font-weight:600;text-decoration:none;min-height:28px}
+#practice .artKeys button[aria-pressed=true]{background:#f5d69f;color:#23182b;text-shadow:none}
+#practice .artKeys button:focus-visible{outline-offset:-2px}
+@media(max-width:840px){body.practice #practice{flex-wrap:wrap;justify-content:center;width:max-content;box-sizing:border-box;row-gap:0;column-gap:.7em}}
+@media(max-width:570px){body.practice #practice{top:max(16%,103px);bottom:auto}#practice .artKeys button{min-width:2.35em}}

@@ -1,0 +1,223 @@
+/* NHẤT TRẢM: supplied game artwork, not ink-smear controls.
+   Existing hit rules and navigation are unchanged. */
+#stage{
+ --plate:url(menu-select.webp);
+ --rare-4:url(rare-wall-4.webp);--rare-5:url(rare-wall-5.webp);--rare-6:url(rare-wall-6.webp);--rare-7:url(rare-wall-7.webp);
+ --vault-art:url(kiemi-vault.webp);
+ --text-cream:#fff3dc;--edge-gold:#dbb879;
+}
+.linhqua-icon{display:inline-block;flex:none;width:1.8em;height:1.8em;object-fit:contain;vertical-align:middle;filter:drop-shadow(0 0 3px #6fdfff70);}
+#stage #coins{display:flex;align-items:center;gap:.35em;font-family:var(--small);font-weight:700;font-variant-numeric:tabular-nums;}
+#stage #coins .linhqua-icon{width:2.0em;height:2.0em;}
+#stage .roll .paint small .linhqua-icon{width:1.58em;height:1.58em}
+#stage .nt-payout .linhqua-icon,#stage .sides .linhqua-icon{width:2em;height:2em;}
+#stage .chapter .linhqua-icon{width:1.55em;height:1.55em;}
+/* Exact cutout frame from the supplied sprite sheet. The five idle choices
+   stay visually simple and the ornate frame follows keyboard focus/hover. */
+#stage.home .paths{width:min(100%,52vh,390px);gap:.7vh}
+#stage.home .dojoLink{color:#332629;justify-content:flex-start;gap:.62em;text-shadow:0 1px 1px #fff1dc;padding:0 0 0 17%;height:clamp(46px,8.3vh,85px);font-size:clamp(19px,min(2vw,3.45vh),37px);font-weight:700;letter-spacing:.018em;}
+#stage.home .dojoLink:before{inset:-14% -5%;mask:none;background:var(--plate) center/100% 100% no-repeat;opacity:0;transform:scale(.97);transform-origin:center;transition:opacity .18s,transform .22s;}
+#stage.home .dojoLink:after{display:none;}
+#stage.home .dojoLink.primaryLink,#stage.home .dojoLink:is(:hover,:focus-visible){color:#fff6ec;text-shadow:0 1px 3px #100a2c,0 0 8px #391c48;}
+#stage.home .dojoLink.primaryLink:before,#stage.home .dojoLink:is(:hover,:focus-visible):before{opacity:1;transform:none;}
+#stage.home .paths:has(.dojoLink:is(:hover,:focus-visible):not(.primaryLink)) .primaryLink:not(:hover):not(:focus-visible){color:#332629;text-shadow:0 1px 1px #fff1dc;}
+#stage.home .paths:has(.dojoLink:is(:hover,:focus-visible):not(.primaryLink)) .primaryLink:not(:hover):not(:focus-visible):before{opacity:0;}
+#stage.home .dojoLink:hover{transform:none;filter:none;}
+#stage .menu-icon{display:block;width:clamp(31px,5.6vh,58px);height:clamp(31px,5.6vh,58px);object-fit:contain;flex:none;filter:drop-shadow(0 2px 2px #22142b85);}
+#stage.home .dojoLink:is(.primaryLink,:hover,:focus-visible) .menu-icon{filter:drop-shadow(0 1px 3px #1d1039) drop-shadow(0 0 5px #ffe0a54f)}
+#stage.home .front{gap:3.7vh}
+#stage.home #purse button{height:2.5em;width:2.5em;border:1px solid #bfa06c;box-shadow:0 1px 5px #22171450;background:#231b27ed;border-radius:8px}
+#stage.home #purse button:hover{background:#443052;}
+/* Plain lacquer control. Only important actions display the original
+   illustrated ornate frame. No brush/stroke masks anywhere on controls. */
+#stage :is(.paint,.quick button,.zones button,.nt-payout){border-radius:3px;}
+#stage :is(.paint,.quick button,.zones button){border:1px solid #be9b67;background:linear-gradient(155deg,#332b31,#211a23 57%,#1b1420);box-shadow:inset 0 0 0 2px #1e142544,inset 0 0 0 3px #c5a57835,0 3px 9px #04020830;color:#fff0d5;text-shadow:0 1px 3px #080510;transition:background-color .15s,filter .15s,border-color .15s;min-height:44px}
+#stage :is(.paint,.quick button,.zones button):before{display:none!important;mask:none!important;background:none!important}
+#stage :is(.paint.hot,.quick .turnBtn,.zones button.active){border-color:#f6d49b;background:var(--plate) center/100% 100% no-repeat;box-shadow:none;color:#fff5e0;text-shadow:0 1px 2px #130823,0 0 5px #3f2151;min-height:49px;padding-inline:1.25em}
+#stage :is(.paint,.quick button,.zones button):not([disabled]):is(:hover,:focus-visible){border-color:#ffe6ad;color:#fff9df;filter:brightness(1.14)}
+#stage .paint[disabled]{filter:saturate(.25);opacity:.58}
+#stage :is(.roll,.spec,.solo,.results) .paint:not(.hot),#stage :is(.roll,.spec,.solo,.results) .paint:not(.hot) svg{color:#fff0da;text-shadow:0 1px 2px #090512;}
+#stage :is(.roll,.spec,.solo,.results) .paint.hot{color:#fff9de}
+#stage .roll .paint small{display:inline-flex;align-items:center;gap:.25em;}
+#stage:is(.vault,.banner,.journey) nav .here:before{height:2px;mask:none;inset:auto 12% 10%;width:76%;background:linear-gradient(90deg,transparent,#eac284,transparent);}
+#stage:is(.vault,.banner,.journey) nav .here{color:#f4d492;}
+#stage .seal-skill-icon{display:inline-block;width:clamp(31px,3.7vw,58px);height:clamp(31px,3.7vw,58px);object-fit:contain;vertical-align:middle;filter:drop-shadow(0 2px 4px #14102f80);}
+#stage .wish .kcall{display:flex;justify-content:center;align-items:center;gap:.4em;}
+#stage .rare-sigil{display:none!important;} /* remove the rough geometric SVG behind swords */
+#stage .wish .inspectBig{background:none;}
+#stage .banner #scenery{filter:none;transform:none;}
+#stage.banner:is([data-grade="0"],[data-grade="1"],[data-grade="2"],[data-grade="3"]) #scenery{background-image:url(common-wall.webp);background-position:center!important;transform:none;}
+#stage.banner:is([data-grade="4"],[data-grade="5"],[data-grade="6"],[data-grade="7"]) #scenery{background-position:center;transform:none;filter:none;}
+#stage.banner #shade{background:linear-gradient(180deg,#0f0a1c91,transparent 20%,transparent 62%,#120b21a1),linear-gradient(90deg,transparent 12%,transparent 37%,#0f0a2266 57%,#0b082cb5 100%);}
+#stage.banner .wishbase{background:linear-gradient(0deg,#150e20f2,#1f1830e3);border-top:1px solid #caa372;box-shadow:0 -8px 24px #1c082638;}
+#stage.banner .wishmain{margin-left:42%;width:55%;padding:1vh 1vw;}
+#stage.banner .wishmain .kname{border:0;background:none;line-height:1.15}
+#stage.banner .wishmain .kname h1{font-size:clamp(35px,7.5vh,78px);text-shadow:0 2px 2px #1f102d,0 5px 16px #0d071e;letter-spacing:.01em;}
+#stage.banner .wishmain .kcall{font-size:clamp(17px,2.1vh,25px);color:#f9e5bb;text-shadow:0 1px 4px #13071e;}
+#stage.banner .wishmain .inspectBig .paired{width:min(100%,85vh);filter:drop-shadow(0 7px 7px #0e0626be) drop-shadow(0 0 8px color-mix(in srgb,var(--accent) 68%,transparent));}
+#stage.banner[data-grade="7"] .wishmain .inspectBig .paired{width:min(104%,94vh);filter:drop-shadow(0 9px 9px #050818b5) drop-shadow(0 0 7px #fff2c7) drop-shadow(0 0 16px #9efde99e);}
+#stage.banner .wishmain .metalmark{display:inline-flex;align-items:center;justify-content:center;min-width:4.3em;text-shadow:0 2px 4px #0a0615;letter-spacing:.08em;border-bottom:1px solid color-mix(in srgb,var(--metal) 64%,transparent);padding:0 .6em .18em;color:var(--metal);}
+/* The purple inset in menu-select is centred at 60% of the artwork height. */
+#stage.banner[data-grade="7"] .wishmain .metalmark,
+#stage.vault .rare-7 .exhibit .metalmark,
+#stage .rr-ritual .rr-heading .rr-grade{display:inline-flex;align-items:center;justify-content:center;line-height:1;vertical-align:middle}
+#stage.banner[data-grade="7"] .wishmain .metalmark{background:var(--plate) center/100% 100% no-repeat;min-width:5.1em;min-height:1.65em;padding:.49em .85em .14em;border:0;color:#fff9dd;filter:drop-shadow(0 0 7px #e9c98f75);font-size:clamp(24px,4.4vh,42px);}
+#stage.banner[data-grade="7"] .wishmain .inspectBig{isolation:isolate;}
+#stage.banner[data-grade="7"] .wishmain .inspectBig:before{content:"";position:absolute;inset:5% -4%;background:radial-gradient(ellipse,#b9fff530 0%,#5bd7d220 40%,transparent 70%);pointer-events:none;z-index:-1;animation:asset-aura 4.2s ease-in-out infinite;}
+@keyframes asset-aura{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1.07)}}
+/* Make the actual illustration and katana readable, with distinct rarity
+   frames and larger full-length thumbnails rather than cropped diagonals. */
+#stage .tray{border:1px solid #ae946d;isolation:isolate;box-shadow:inset 0 0 0 2px #201521,0 2px 6px #0e08187a;transition:filter .18s,transform .18s,border-color .18s;}
+#stage .tray:is(.t0,.t1,.t2,.t3){background:linear-gradient(145deg,#343043dc,#1c1929ba),url(common-wall.webp) center/cover;}
+#stage .tray:is(.t4,.t5,.t6,.t7){background:linear-gradient(0deg,#130e1fec 7%,#0e071c10 50%,#0b061f38 90%),var(--rare-art) center/cover!important;}
+#stage .tray:before{display:none!important;}
+#stage .tray b{top:.35em;left:.43em;color:#fff1d9;font-weight:700;letter-spacing:.04em;z-index:3;filter:drop-shadow(0 1px 2px #0d041b);}
+#stage .tray strong{padding:.63em .12em .45em;font:700 clamp(12px,1.1vw,18px)/1 var(--book);background:linear-gradient(transparent,#140d20e8 35%);white-space:nowrap;}
+#stage .tray .mini{width:111%;top:48%;left:52%;transform:translate(-50%,-50%) rotate(-40deg);}
+#stage .lineup .tray .mini{width:128%;top:47%;left:53%;transform:translate(-50%,-50%) rotate(-41deg);}
+#stage .tray.t4{border-color:#ffd791;box-shadow:inset 0 0 0 1px #fbb55d44,0 0 5px #fabb5650}
+#stage .tray.t5{border-color:#d8b9ff;box-shadow:inset 0 0 0 2px #9563e085,0 0 6px #a774dc65}
+#stage .tray.t6{border-color:#ffbb72;box-shadow:inset 0 0 0 2px #ff965575,0 0 10px #ff72435d}
+#stage .tray.t7{border:2px solid #ffe2a2;box-shadow:inset 0 0 0 1px #b2ffe9,inset 0 0 19px #a7f6d987,0 0 10px #ffe7a1b5;}
+#stage .tray.t7 b{color:#fff5d0;background:#211a31c9;border:1px solid #e9c98d;padding:.16em .3em;font-size:1.03em;}
+#stage .tray.chosen{outline:2px solid #ffe1a2;outline-offset:2px;filter:brightness(1.12);transform:translateY(-2px);}
+#stage .lineup .tray{height:clamp(72px,15vh,157px)}
+#stage .lineup .tray strong{display:block;font-size:clamp(11px,.9vw,15px)}
+#stage .roll .split:before{background:url(linh-qua.webp) center/contain no-repeat;width:2em;height:2em}
+#stage .roll .reckon{height:4px;background:#bc9d7a49;border-radius:5px;overflow:hidden;}
+#stage .roll .reckon div{background:linear-gradient(90deg,#a68ddf,#f4d698);}
+#stage.vault{background:#1d142c;color:var(--text-cream)}
+#stage.vault #scenery{background:var(--vault-art) center/cover;filter:none;transform:none;}
+#stage.vault #shade{background:linear-gradient(90deg,#0c071c25,#0b081b2f 40%,#151022bc 57%,#11091de4 100%),linear-gradient(180deg,#100b24aa 0%,transparent 25%,transparent 72%,#1a0f27a8);}
+#stage.vault header{color:#fff0d2;background:linear-gradient(180deg,#10091db7,transparent);border-bottom:0;}
+#stage.vault .forge{color:#fff3df;padding:2.8vh 3.7vw;grid-template-columns:52% 44%;gap:4%;}
+#stage.vault .exhibit{justify-content:space-evenly;min-width:0;}
+#stage.vault .exhibit:before{inset:11% -2% 11%;background:radial-gradient(ellipse at center,#11102450,#100921b3 73%,transparent 75%);border:0;opacity:.68}
+#stage.vault .forge[class*="rare-"] .exhibit:before{background:linear-gradient(90deg,#11091e66,transparent 33%,#170e2a66),var(--rare-art) 33% center/cover;inset:12% 0 15%;mask-image:radial-gradient(ellipse 79% 76% at center,#000 48%,transparent 99%);opacity:.7;border:0;}
+#stage.vault .kname h1{color:#fff5dc;text-shadow:0 2px 3px #1e0e2f,0 3px 13px #0f071e;letter-spacing:.012em;}
+#stage.vault .exhibit .metalmark{color:#f7dd9b;text-shadow:0 1px 4px #110e25;background:none;}
+#stage.vault .rare-7 .exhibit .metalmark{background:var(--plate) center/100% 100% no-repeat;padding:.61em 1em .22em;color:#fff3d5;min-width:5.2em;font-size:clamp(22px,3.9vh,36px);}
+#stage.vault .exhibit .inspectBig{height:48%;}
+#stage.vault .inspectBig .paired,#stage.vault .onStand img{filter:drop-shadow(0 4px 7px #0a041a) drop-shadow(0 0 7px color-mix(in srgb,var(--accent) 43%,transparent));}
+#stage.vault .inspectBig>svg,#stage.vault .onStand span{color:#ffe8b5}
+#stage.vault .cabinet{background:linear-gradient(145deg,#1d132be6,#0c0919c9);padding:clamp(12px,1.5vw,24px);border:1px solid #c3a571a1;box-shadow:inset 0 0 0 3px #201531,inset 0 0 0 4px #d1a8793b;gap:1.6vh;}
+#stage.vault .cabinet .split{border-color:#ab925a70;color:#fff0d5;}
+#stage.vault .cabinet .split span,#stage.vault .garb span,#stage.vault .garb strong{color:#ffe9c9}
+#stage.vault .cabinet .split:before{background:url(linh-qua.webp) center/contain no-repeat;width:1.8em;height:1.8em;}
+#stage.vault .garb{padding-top:.8em;border-color:#bca27b70}
+#stage.vault .spec .split strong,#stage.vault .spec .skillInfo{color:#ffefc7;text-shadow:0 2px 5px #090719}
+#stage.vault .spec .split{margin-bottom:.7em;}
+#stage.vault .storage{grid-auto-rows:clamp(106px,20vh,220px);gap:clamp(8px,.85vw,15px)}
+#stage.vault .storage .mini{width:126%;left:53%;top:46%;transform:translate(-50%,-50%) rotate(-40deg)}
+/* Ceremony uses the same supplied visual instead of an unrelated illustration.
+   Existing motion stays, but remove the hand-drawn linework the user rejected. */
+#stage .rr-tier-4{--rr-art:var(--rare-4)}
+#stage .rr-tier-5{--rr-art:var(--rare-5)}
+#stage .rr-tier-6{--rr-art:var(--rare-6)}
+#stage .rr-tier-7{--rr-art:var(--rare-7)}
+#stage .rr-ritual .rr-filigree{display:none;}
+#stage .rr-ritual .rr-art{animation-name:asset-stage-in}
+@keyframes asset-stage-in{0%{opacity:.12;transform:scale(1.14)}28%{opacity:.74;transform:scale(1.055)}65%{opacity:1;transform:scale(1.015)}100%{opacity:1;transform:scale(1)}}
+#stage .rr-tier-7 .rr-sword .paired{filter:drop-shadow(0 0 8px #fff1aee6) drop-shadow(0 0 14px #87fbe0aa) drop-shadow(0 12px 10px #170b2c);}
+#stage .rr-ritual .rr-heading .rr-grade{border:0;background:var(--plate) center/100% 100% no-repeat;color:#fff7db;padding:.76em 1.2em .32em;min-width:4.6em}
+#stage .rr-tier-7 .rr-heading .rr-grade{padding:.92em 1.55em .43em;filter:drop-shadow(0 0 11px #f9d99a);}
+#stage .rr-wave{opacity:.5}
+@media(max-width:900px){#stage :is(.paint,.quick button,.zones button){min-height:39px;padding:.7em .8em}#stage .menu-icon{width:38px;height:38px}}
+@media(max-aspect-ratio:4/5){
+ #stage.home .paths{width:min(78vw,320px);gap:.35vh}
+ #stage.home .front{gap:0;padding-bottom:4svh}
+ #stage.home .dojoLink{height:8.5svh;font-size:clamp(19px,5.2vw,30px);padding-left:18%}
+ #stage.home .dojoLink:before{inset:-8% -5%}
+ #stage.banner .wishmain{margin:0;width:100%;padding:0 2vw 1.5vh;}
+ #stage.banner #scenery{background-size:auto 70%;background-position:40% top!important}
+ #stage.banner #shade{background:linear-gradient(180deg,#0e0b2455,transparent 24%,#130b29b0 56%,#140c21 78%)}
+ #stage.banner .wishmain .kname{max-width:64%;right:1%;top:2%}
+ #stage.banner .wishmain .kname h1{font-size:clamp(27px,8.4vw,46px)}
+ #stage.banner .wishmain .kcall{font-size:16px;}
+ #stage .seal-skill-icon{width:34px;height:34px}
+ #stage .lineup .tray{height:clamp(64px,8vh,100px)}
+ #stage.vault #shade{background:linear-gradient(180deg,#0d06166b,#170e28c7 42%,#170f28ee 70%)}
+ #stage.vault #scenery{background-position:40% top;}
+ #stage.vault .forge{display:flex;flex-direction:column;padding:0 3%;gap:1vh;}
+ #stage.vault .exhibit{height:clamp(315px,43dvh,510px);}
+ #stage.vault .cabinet{padding:12px;gap:10px;}
+ #stage.vault .storage{grid-auto-rows:clamp(95px,14vh,150px);gap:7px;}
+ #stage.vault .spec{padding:0}
+ #stage .tray strong{font-size:12px}
+ #stage .linhqua-icon{width:1.55em;height:1.55em}
+}
+@media(max-height:460px) and (orientation:landscape){
+ #stage.home .paths{width:min(100%,66vh)}#stage.home .dojoLink{height:10vh;font-size:clamp(14px,4.5vh,21px);}.menu-icon{width:30px!important;height:30px!important;}
+ #stage.home .front{gap:2.5vh}
+ #stage.banner .wishmain{margin-left:37%;width:60%;padding:0;}
+ #stage.banner .wishmain .kname h1{font-size:6vh;}
+ #stage.banner .wishmain .kcall{font-size:14px}
+ #stage.banner[data-grade="7"] .wishmain .metalmark{font-size:19px;}
+ #stage .lineup .tray{height:58px;}
+ #stage .lineup .tray strong{font-size:10px;}
+ #stage.vault .storage{grid-auto-rows:clamp(71px,26vh,120px)}
+ #stage.vault .forge{padding:1vh 3vw;}
+}
+@media(prefers-reduced-motion:reduce){#stage .wishmain .inspectBig:before{animation:none!important;}#stage .rr-ritual .rr-art{animation:none!important}}
+/* Preserve the golden finials' aspect ratio; only selected/hovered button is plated. */
+#stage.home .paths{width:min(90%,48vh,350px)}
+#stage.home .dojoLink{padding-left:0;justify-content:center;gap:.35em}
+#stage.home .dojoLink:before{inset:auto;top:50%;left:50%;width:100%;height:auto;aspect-ratio:740/281;background-size:contain;transform:translate(-50%,-50%) scale(.97);}
+#stage.home .dojoLink.primaryLink:before,#stage.home .dojoLink:is(:hover,:focus-visible):before{transform:translate(-50%,-50%) scale(1);}
+#stage.home .dojoLink span{min-width:5.2em;text-align:left}
+#stage.home .menu-icon{width:clamp(28px,4.5vh,46px);height:clamp(28px,4.5vh,46px);}
+#stage.home .dojoLink:is(.primaryLink,:hover,:focus-visible) .menu-icon{width:clamp(26px,4.1vh,42px);height:clamp(26px,4.1vh,42px);}
+#stage .rr-ritual .rr-wave{opacity:0;}
+@media(max-aspect-ratio:4/5){#stage.home .paths{width:min(76vw,310px)}#stage.home .dojoLink{padding-left:0;justify-content:center;gap:.3em}#stage.home .menu-icon{width:32px;height:32px}}
+/* The UR+ aura is an alpha-cut of the owner's intricate teal-gold illustration,
+   not a generic procedural circle. The actual weapon stays in front. */
+#stage.banner[data-grade="7"] .wishmain .inspectBig:before{inset:auto;top:50%;left:50%;width:min(74%,61vh);height:auto;aspect-ratio:1;background:url(ur-aura.webp) center/contain no-repeat;border:0;opacity:.78;transform:translate(-50%,-50%);animation:ur-art-orbit 32s linear infinite;filter:drop-shadow(0 0 8px #9fffe986);}
+#stage.vault .rare-7 .onStand:before{content:"";position:absolute;z-index:-1;inset:auto;top:50%;left:50%;width:min(85%,56vh);height:auto;aspect-ratio:1;background:url(ur-aura.webp) center/contain no-repeat;opacity:.62;transform:translate(-50%,-50%);animation:ur-art-orbit 36s linear infinite;pointer-events:none}
+#stage .rr-tier-7.rr-ritual .rr-sword:before{content:"";position:absolute;top:50%;left:50%;z-index:-1;width:min(65vw,72vh);height:auto;aspect-ratio:1;transform:translate(-50%,-50%);background:url(ur-aura.webp) center/contain no-repeat;opacity:.88;animation:ur-art-reveal 6.8s ease-in-out both;pointer-events:none;}
+@keyframes ur-art-orbit {0%{transform:translate(-50%,-50%) rotate(0)}100%{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes ur-art-reveal {0%,12%{transform:translate(-50%,-50%) rotate(-38deg) scale(.42);opacity:0}42%{opacity:.93;transform:translate(-50%,-50%) rotate(10deg) scale(1.06)}70%{opacity:.82}100%{transform:translate(-50%,-50%) rotate(43deg) scale(.97);opacity:.74}}
+#stage.banner[data-grade="7"] #shade{background:linear-gradient(180deg,#120d2794,transparent 27%,transparent 65%,#0a112acc),linear-gradient(90deg,transparent 7%,#030e2930 37%,#060b23b8 58%,#02061be1 100%);}
+#stage .rr-tier-7.rr-unseal .solo .paired{isolation:isolate}
+#stage .rr-tier-7.rr-unseal .solo .paired:before{content:"";position:absolute;z-index:-1;top:50%;left:50%;width:min(77%,53vh);aspect-ratio:1;transform:translate(-50%,-50%);background:url(ur-aura.webp) center/contain no-repeat;animation:ur-art-orbit 32s linear infinite;opacity:.75;}
+@media(prefers-reduced-motion:reduce){#stage .rr-tier-7 .paired:before,#stage .rr-tier-7 .rr-sword:before,#stage.vault .rare-7 .onStand:before{animation:none!important}}
+/* Final readability pass: a theatrical jade backdrop (owner's earlier ref),
+   separate small sigil and a bright sword that is the point of the panel. */
+#stage.banner[data-grade="7"] #scenery{background-image:var(--rare-7);background-position:35% center;}
+#stage.banner[data-grade="7"] #shade{background:linear-gradient(180deg,#080d2175,transparent 25%,transparent 64%,#0b1025c2),linear-gradient(90deg,transparent 9%,#0522381a 31%,#041121d6 57%,#02081cf2 100%);}
+#stage.banner[data-grade="7"] .wishmain .inspectBig:before{width:min(64%,38vh);opacity:.49;filter:drop-shadow(0 0 8px #9df9e35b);}
+#stage.banner[data-grade="7"] .wishmain .inspectBig .paired{filter:drop-shadow(0 6px 5px #020812e8) drop-shadow(0 0 6px #fff0ad90) drop-shadow(0 0 11px #72f6e38c);}
+#stage.banner .wishmain .kname{position:relative;z-index:3;}
+#stage.banner .wishmain .kcall{color:#fff2d9;text-shadow:0 1px 3px #030617,0 0 7px #030617;}
+#stage .rr-tier-7{--rr-art:var(--rare-7)}
+#stage .rr-tier-7.rr-ritual .rr-sword:before{width:min(47vw,48vh);opacity:.72;filter:drop-shadow(0 0 11px #afffeb7f)}
+#stage .rr-tier-7.rr-unseal .solo .paired:before{width:min(62%,40vh);opacity:.54}
+#stage.vault .forge[class*="rare-"] .exhibit:before{display:none}
+#stage.vault[data-grade="4"] #scenery{background-image:var(--rare-4)}
+#stage.vault[data-grade="5"] #scenery{background-image:var(--rare-5)}
+#stage.vault[data-grade="6"] #scenery{background-image:var(--rare-6)}
+#stage.vault[data-grade="7"] #scenery{background-image:var(--rare-7)}
+#stage.vault:is([data-grade="4"],[data-grade="5"],[data-grade="6"],[data-grade="7"]) #shade{background:linear-gradient(90deg,#100a276b 3%,#100d2895 35%,#0b0821c4 58%,#0b081cec 100%),linear-gradient(180deg,#0b081f90,transparent 30%,transparent 69%,#100822a6);}
+#stage.vault .rare-7 .onStand:before{width:min(74%,38vh);opacity:.49;}
+#stage.vault .cabinet{align-self:center;}
+#stage.vault .exhibit .inspectBig{isolation:isolate;}
+#stage :is(.paint.hot,.quick .turnBtn,.zones button.active){background:linear-gradient(145deg,#61335f,#372647 46%,#1e1432);border:1px solid #e6c284;box-shadow:inset 0 0 0 2px #241534,inset 0 0 0 3px #d1ac6666,0 3px 8px #120c243e;text-shadow:0 1px 2px #100817;padding:.7em 1.15em;min-height:44px;}
+#stage.home #coins{display:flex!important;align-items:center;justify-content:center;width:auto!important;min-width:5em;padding:.28em .65em!important;gap:.22em;font-size:.85em;color:#fff0d1;}
+#stage.home #coins .linhqua-icon{width:1.8em;height:1.8em;}
+@media(max-aspect-ratio:4/5){
+ #stage.banner[data-grade="7"] #scenery{background-position:32% top!important;background-size:auto 65%;}
+ #stage.banner[data-grade="7"] #shade{background:linear-gradient(180deg,#0d0a2869,transparent 20%,#120925bd 55%,#140b24 80%);}
+ #stage.banner[data-grade="7"] .wishmain .inspectBig:before{width:min(56%,30vh);}
+ #stage.banner .wishmain .kname{position:absolute;z-index:3;}
+ #stage.vault .cabinet{width:100%;}
+ #stage.home #purse{flex-direction:row;align-items:center;gap:5px;}
+ #stage.home #coins{font-size:13px;min-width:62px;}
+}
+/* Source #19 is 1199×675: preserve its sharp ornament on the left, keep the
+   right-hand sword stage dark, and use its isolated art as the moving aura. */
+#stage.banner[data-grade="7"] #scenery{background-image:var(--rare-7);background-position:50% center;}
+#stage.banner[data-grade="7"] #shade{background:linear-gradient(180deg,#0c102a7a,transparent 25%,transparent 65%,#0e0a25be),linear-gradient(90deg,transparent 14%,#03142724 34%,#050b22d5 55%,#05081ef7 100%);}
+#stage.banner[data-grade="7"] .wishmain .inspectBig:before{width:min(63%,38vh);opacity:.43;}
+#stage.vault[data-grade="7"] #scenery{background-image:var(--rare-7)}
+#stage.vault[data-grade="7"] #shade{background:linear-gradient(90deg,#071124ba 4%,#0c0d24b8 40%,#0b071ce9 62%,#0b071cf2 100%);}
+#stage .rr-tier-7{--rr-art:var(--rare-7)}
+@media(max-aspect-ratio:4/5){#stage.banner[data-grade="7"] #scenery{background-position:34% top!important;background-size:auto 64%;}#stage.banner[data-grade="7"] #shade{background:linear-gradient(180deg,#0b082858,transparent 22%,#160d2bce 58%,#140b24 80%);}}

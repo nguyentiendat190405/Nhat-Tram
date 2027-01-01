@@ -1,0 +1,160 @@
+/* Maple wind. Leave the swordsman on the left, under the maple. */
+#maple{display:none}
+#stage.home #scenery{inset:0;width:100%;height:100%;mask:none;transform:none;animation:none;background:#091219 url(maple-still.webp) 43% 50%/cover no-repeat}
+#stage.home #maple{display:block;width:100%;height:100%;object-fit:cover;object-position:43% 50%;pointer-events:none}
+#stage.home #shade{background:linear-gradient(90deg,transparent 42%,#06091517 54%,#080a19a8 82%,#080913b0),linear-gradient(0deg,#02051588,transparent 23%,transparent 79%,#18050840)}
+/* Pin the crest to the viewport independently of the action column. */
+#stage.home .front{
+ inset:0;width:100%;padding:0;gap:0;
+ --row:clamp(48px,9.15dvh,67px);
+ --select-w:clamp(218px,19.5vw,312px);
+ --menu-font:clamp(18px,3.5dvh,27px);
+ --menu-mark:clamp(23px,3.9dvh,34px);
+}
+#stage.home .front .inkTitle{
+ position:absolute;left:max(3vw,env(safe-area-inset-left));top:max(3dvh,env(safe-area-inset-top));
+ width:min(18.2vw,31dvh,302px);pointer-events:none;
+}
+#stage.home .front .paths{
+ position:absolute;top:53%;left:78.5%;transform:translate(-50%,-50%);
+ width:min(var(--select-w),38vw);gap:clamp(4px,.85dvh,9px);
+}
+#stage.home .front .dojoLink{
+ font-size:var(--menu-font);grid-template-columns:var(--menu-mark) max-content;
+ column-gap:.35em;
+}
+#stage.home .front .dojoLink .menu-icon{
+ width:var(--menu-mark)!important;height:var(--menu-mark)!important;
+}
+@media(orientation:landscape) and (max-height:530px){
+ #stage.home .front{
+  --row:min(11.4dvh,49px);--select-w:clamp(166px,52dvh,225px);
+  --menu-font:clamp(14px,4.6dvh,20px);--menu-mark:clamp(17px,5.6dvh,25px);
+ }
+ #stage.home .front .paths{top:55%;gap:3px}
+}
+#stage.home .inkTitle{filter:drop-shadow(0 3px 7px #030309) drop-shadow(0 0 15px #1d071c84)}
+#stage.home .front .paths .dojoLink,#stage.home .front .paths:has(.dojoLink:hover) .primaryLink{color:#fff7e6;text-shadow:0 2px 3px #080305,0 1px 9px #000}
+#stage.home .front .paths .menu-icon{filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px #ffe0c275)}
+#stage.home .front .dojoLink:focus-visible{outline-color:#fff0cb}
+@media(orientation:portrait){
+ #stage.home #shade{background:linear-gradient(0deg,#060916ed 3%,#0709139b 27%,transparent 56%,#04061022 80%,#06091577)}
+ #stage.home .front{
+  --row:min(8dvh,61px);--select-w:min(66vw,264px);
+  --menu-font:clamp(17px,5vw,24px);--menu-mark:clamp(22px,6.7vw,31px);
+  padding-bottom:max(8dvh,env(safe-area-inset-bottom));
+ }
+ #stage.home .front .inkTitle{width:min(40vw,22dvh,calc(92vw - 183px))}
+ #stage.home .front .paths{position:static;transform:none;width:var(--select-w);gap:4px}
+ #stage.home #scenery,#stage.home #maple{object-position:42% 45%;background-position:42% 45%}
+}
+/* Open centre for the model, layered enamel and gemstone filigree behind it. */
+#stage .gallery7 .turnBack{opacity:.42;filter:saturate(1.3)}
+#stage .gallery7 .turnHalo{background:radial-gradient(ellipse at 50% 75%,#0f9da153,transparent 44%),radial-gradient(ellipse at 50% 48%,#081025fa 10%,#04102ac7 54%,#050919bd 81%,#02050dee)}
+#stage .gallery7 .turnHalo:before,#stage .gallery7 .turnHalo:after,#stage.vault .rare-7 .onStand:before{display:none}
+.celestial{pointer-events:none;position:absolute;width:min(83vw,68vh);aspect-ratio:1;top:48%;left:50%;transform:translate(-50%,-50%);z-index:-1;isolation:isolate}
+.astrolabe,.stardust{position:absolute;inset:0}
+.astrolabe{background:url(dragon-sky.svg) center/contain no-repeat;animation:sidereal 92s linear infinite;filter:drop-shadow(0 0 3px #64eeff66)}
+.astrolabe:before{content:'';position:absolute;inset:8%;border-radius:100%;background:conic-gradient(from 80deg,transparent 2%,#51dafa82 18%,transparent 30%,#7554ef91 40%,transparent 55%,#ffc15f72 76%,transparent 91%);mask:radial-gradient(closest-side,transparent 60%,black 85%,transparent);mix-blend-mode:screen}
+.stardust{animation:sidereal 124s linear reverse infinite}
+.stardust i{position:absolute;border-radius:50%;width:var(--s);height:var(--s);background:#f8ffff;box-shadow:0 0 4px 1px #63ceff,0 0 10px #9186ff;animation:scintillate 3.35s ease-in-out infinite}
+.stardust i:nth-child(3n){background:#fff5bf;box-shadow:0 0 4px 1px #ffc657,0 0 12px #ffc153}
+.stardust i:nth-child(5n){animation-duration:2.1s}
+@keyframes sidereal{to{transform:rotate(360deg)}}
+@keyframes scintillate{0%,100%,71%{opacity:.2;transform:scale(.4)}25%{opacity:1;transform:scale(1.34)}42%{opacity:.63;transform:scale(.78)}}
+#stage .gallery7 .turnTitle,#stage .gallery7 .turnFoot{position:relative;z-index:1}
+#stage .gallery7 .turnTitle h2{text-shadow:0 1px 3px #050816,0 0 10px #071024,0 0 17px #071024}
+#stage .gallery7 .metalmark,#stage .forge.rare-7 .metalmark{color:#c5fff9;text-shadow:0 1px 2px #142029,0 0 8px #47fcff,0 0 22px #647eff}
+#stage .gallery7 .turnArea{filter:drop-shadow(0 3px 3px #030a18) drop-shadow(0 0 5px #27e4f65c)}
+#stage .turnArea .glacier{display:block;mix-blend-mode:screen;z-index:1;pointer-events:none}
+#stage .standImage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#stage.vault .rare-7 .onStand .celestial{width:min(75%,43vh);top:47%}
+#stage.vault .rare-7 .onStand .standImage img{filter:drop-shadow(0 3px 2px #010516) drop-shadow(0 0 4px #010618) drop-shadow(0 0 7px #39ecefaa) saturate(1.3) brightness(1.18)}
+#stage .rare-7 .standImage:after,#stage .paired.long-ngam:after,#stage .tray.t7 .mini:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(109deg,transparent 33%,#4fffee66 41%,#fffdf1 48%,#e5faff 50%,#8be9ff66 56%,transparent 66%) 120% center/360% 100% no-repeat;mask:var(--kat) center/contain no-repeat;mix-blend-mode:screen;animation:icelight 3.15s ease-in-out infinite}
+#stage .rare-7 .standImage:after{mask-image:url(dai7.webp)}
+#stage .paired.long-ngam img{filter:saturate(1.28) brightness(1.2) drop-shadow(0 2px 2px #020d1a) drop-shadow(0 0 3px #53f7ff)}
+#stage .paired.long-ngam .flecks i{background:#fffde4;box-shadow:0 0 5px 1px #fff4c9,0 0 14px 3px #35f8ff}
+#stage .paired.long-ngam .flecks i:nth-child(3n){background:#fff;box-shadow:0 0 6px 2px #fff4c9,0 0 12px 3px #f6b056}
+#stage.banner[data-grade="7"] .wishmain .inspectBig:before,#stage .rr-tier-7.rr-ritual .rr-sword:before,#stage .rr-tier-7.rr-unseal .solo .paired:before{background-image:url(dragon-sky.svg);opacity:.86;filter:drop-shadow(0 0 6px #5fbaff50)}
+#stage.banner[data-grade="7"] .wishmain .inspectBig:before{width:min(77%,50vh);animation-duration:74s}
+@keyframes icelight{0%,12%{background-position:122% 50%}76%,100%{background-position:-25% 50%}}
+@media(orientation:portrait){
+ #stage .gallery7 .celestial{width:min(80vw,46vh);top:49%}
+ #stage.vault .rare-7 .onStand .celestial{width:min(47%,19vh)}
+ #stage.banner[data-grade="7"] .wishmain .inspectBig:before{width:min(67%,32vh)}
+}
+/* Card stack: scenery, inlay, katana and saya, then the readable labels. */
+#stage :is(.tray,.item) .inlay{position:absolute;inset:0;pointer-events:none;z-index:0;background:var(--enamel,none) center/100% 100% no-repeat;opacity:.94}
+#stage :is(.t4,.rare-4.item){--enamel:var(--border38)}
+#stage :is(.t5,.rare-5.item){--enamel:var(--border09)}
+#stage :is(.t6,.rare-6.item){--enamel:var(--border09)}
+#stage :is(.t7,.rare-7.item){--enamel:var(--border25)}
+#stage :is(.t6,.rare-6.item) .inlay{filter:hue-rotate(107deg) saturate(1.48)}
+#stage :is(.t4,.rare-4.item) .inlay{filter:hue-rotate(57deg) saturate(1.15)}
+#stage .tray:is(.t0,.t1,.t2,.t3) .inlay{inset:3px;border:1px solid color-mix(in srgb,var(--metal) 58%,transparent);clip-path:polygon(0 0,20% 0,20% 1%,80% 1%,80% 0,100% 0,100% 23%,99% 23%,99% 78%,100% 78%,100% 100%,0 100%,0 78%,1% 78%,1% 23%,0 23%)}
+#stage :is(.tray,.item):is(.t4,.t5,.t6,.t7,.rare-4,.rare-5,.rare-6,.rare-7){background:linear-gradient(#080918a8,#08071b91 42%,#060815c2 75%,#0a0616e8),var(--rare-art) center/cover!important}
+#stage .tray.t7{box-shadow:inset 0 0 10px #49e7ff96,0 0 8px #76efe568;border:1px solid #bdfefb}
+#stage .tray.t7.chosen{outline-color:#fff0be;box-shadow:0 0 10px #73fff9}
+#stage .tray.t7:after{display:none}
+#stage .tray .mini,#stage .item .blade{position:absolute;z-index:2;pointer-events:none}
+#stage.vault .storage .tray .mini,#stage.banner .lineup .tray .mini{width:114%;left:50%;top:43%;transform:translate(-50%,-50%) rotate(-38deg);filter:drop-shadow(0 2px 1px #02030b) drop-shadow(0 0 2px #02030b) brightness(1.33) saturate(1.18)}
+#stage .tray .mini:before{content:'';position:absolute;inset:0;mask:var(--kat) center/contain no-repeat;background:#e5fbff12}
+#stage.vault .storage .tray.t7 .mini,#stage.banner .lineup .tray.t7 .mini{filter:drop-shadow(0 2px 1px #000) drop-shadow(0 0 2px #022127) drop-shadow(0 0 1.5px #47fbff) saturate(1.5) brightness(1.48)}
+#stage .tray strong,#stage .tray small,#stage .tray b,#stage .item :is(.grade,small,span){z-index:3;text-shadow:0 1px 3px #03010b,1px 0 3px #03010b}
+#stage .tray strong{background:linear-gradient(transparent,#090617de 41%,#0c0719eb);color:#fff9e6;padding:.6em .08em .35em}
+#stage .tray b,#stage .tray.t7 b{left:4%;top:4%;background:#080717cf;border:0;border-radius:2px;padding:.08em .24em;line-height:1;letter-spacing:0;color:var(--metal)}
+#stage .tray.t7 b{color:#bffef5}
+#stage .tray small:not(:empty){top:5%;right:4%;padding:.14em;background:#040717bc;border-radius:25%}
+@media(prefers-reduced-motion:reduce){
+ #stage :is(.astrolabe,.stardust,.stardust i,.paired.long-ngam:after,.standImage:after,.tray.t7 .mini:after){animation:none!important}
+}
+#stage .tray{container-type:size}
+#stage.vault .storage .tray .mini,#stage.banner .lineup .tray .mini{left:47%;top:46%;width:102%;transform:translate(-50%,-50%) rotate(-41deg)}
+@container (aspect-ratio < 9/10){
+ #stage.vault .storage .tray .mini,#stage.banner .lineup .tray .mini{left:46%;top:47%;width:110%;transform:translate(-50%,-50%) rotate(-52deg)}
+}
+@container (aspect-ratio < 3/4){
+ #stage.vault .storage .tray .mini,#stage.banner .lineup .tray .mini{width:119%;transform:translate(-50%, -50%) rotate(-58deg)}
+}
+@container (aspect-ratio > 5/4){
+ #stage.vault .storage .tray .mini,#stage.banner .lineup .tray .mini{width:94%;top:44%;transform:translate(-50%, -50%) rotate(-28deg)}
+}
+#stage .rare-7 .standImage:after{opacity:.55}
+#stage .rare-7 .standImage{transition:transform .35s}
+#stage .onStand:hover .standImage{transform:scale(1.035)}
+#stage .onStand:hover .standImage img{transform:none}
+#stage .gallery7 .celestial .astrolabe{filter:drop-shadow(0 0 4px #8ed3ffab) saturate(1.25) brightness(1.08)}
+#stage .gallery7 .turnArea .glacier{filter:drop-shadow(0 0 3px #36ffff99)}
+#stage.banner[data-grade="7"] .wishmain .inspectBig:before{width:min(64%,35vh);opacity:.88}
+@media(max-height:560px),(orientation:portrait){
+ #stage.banner[data-grade="7"] .wishmain .inspectBig:before{width:min(56%,28vh)}
+}
+#stage.banner .lineup .tray strong{font-size:clamp(10px,14.7cqw,15px);letter-spacing:-.025em}
+@container (width < 68px){
+ #stage.banner .lineup .tray strong{font-size:10px;transform:scaleX(.86);left:-8%;right:-8%}
+ #stage.banner .lineup .tray b{font-size:11px}
+}
+@media(orientation:portrait){
+ #stage.banner #screen{overflow-x:hidden}
+ #stage.banner .wishmain .inspectBig .paired.long-ngam{width:min(90vw,50vh);max-width:100%}
+ #stage.vault .rare-7 .exhibit .kname{z-index:1}
+ #stage.vault .rare-7 .onStand .celestial{top:49%}
+}
+@media(orientation:landscape) and (min-height:531px) and (max-height:740px){
+ #stage.banner .wishmain .kname{order:0}
+ #stage.banner .wishmain .inspectBig{order:1}
+ #stage.banner .wishmain .quick{order:2;flex-wrap:nowrap;width:100%;justify-content:center}
+ #stage.banner .wishmain .quick button{flex:0 1 auto;min-width:0;white-space:nowrap;}
+ #stage.banner .wishmain .inspectBig .paired.long-ngam{width:min(95%,70vh)}
+ #stage.banner[data-grade="7"] .wishmain .inspectBig:before{width:min(48%,27vh)}
+}
+
+#stage.home .front .inkTitle{left:2%;top:max(1.8dvh,env(safe-area-inset-top))}
+
+@media(max-width:1578px) and (max-resolution:1.25dppx){
+#stage.journey[data-map="dojo"] #scenery{background-image:url(print-dojo.png)}
+#stage.journey[data-map="bamboo"] #scenery{background-image:url(print-bamboo.png)}
+#stage.journey[data-map="lake"] #scenery{background-image:url(print-lake.png)}
+#stage.journey[data-map="bell"] #scenery{background-image:url(print-bell.png)}
+#stage.journey[data-map="veranda"] #scenery{background-image:url(print-veranda.png)}
+}
